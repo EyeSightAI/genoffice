@@ -17,8 +17,8 @@ export const de = {
   aiQcPageFailed: 'Seite {n}: Prüfung fehlgeschlagen ({error})',
   aiQcPageSkipped: 'Seite {n}: automatische Layoutprüfung übersprungen',
   aiQcStopped: 'Layoutprüfung gestoppt',
-  aiGskLoginBtn: 'Bei  anmelden',
-  aiGskLoginOk: 'Bei  angemeldet',
+  aiGskLoginBtn: 'Anmelden',
+  aiGskLoginOk: 'Angemeldet',
   aiPanelTitle: 'AI 助手',
   aiOpenAssistant: 'KI-Assistenten öffnen',
   aiFactCheckBtn: 'KI-Faktencheck',
@@ -122,7 +122,7 @@ export const de = {
   aiErrNetwork:
     'Netzwerkproblem: Der KI-Dienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut',
   aiCreditsExhausted:
-    'Deine -Credits sind aufgebraucht. Lade unter genspark.ai/pricing auf und versuche es erneut',
+    'Deine Credits sind aufgebraucht. Lade unter genspark.ai/pricing auf und versuche es erneut',
   aiErrRequestFailed: 'Senden der Anfrage fehlgeschlagen: {msg}',
   aiErrGenerateFailed: 'Generierung fehlgeschlagen',
   aiErrRegenFailed: 'Neuerstellung der Folie fehlgeschlagen',

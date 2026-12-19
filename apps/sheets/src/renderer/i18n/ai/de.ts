@@ -5,8 +5,8 @@ export const de = {
   aiEmptyBuildTitle: 'Lass die KI diese Arbeitsmappe für dich aufbauen',
   aiEmptyBuildBody:
     'Beschreibe die gewünschte Tabelle, Daten oder Diagramme — die KI erstellt sie direkt.',
-  aiGskLoginBtn: 'Bei  anmelden',
-  aiGskLoginOk: 'Bei  angemeldet',
+  aiGskLoginBtn: 'Anmelden',
+  aiGskLoginOk: 'Angemeldet',
   aiUndelivered: 'Nicht gesendet',
   aiRetry: 'Erneut versuchen',
   aiOpenAssistant: 'KI-Assistenten öffnen',
@@ -55,9 +55,9 @@ export const de = {
   aiAccountChecking: 'Wird überprüft…',
   aiLoggedIn: 'Angemeldet',
   aiLoggedInAs: 'Angemeldet: {email}',
-  aiNotLoggedIn: 'Nicht angemeldet (KI-Funktionen erfordern ein -Konto)',
+  aiNotLoggedIn: 'Nicht angemeldet (KI-Funktionen erfordern ein Konto)',
   aiWaitingBrowserLogin: 'Warten auf Anmeldung im Browser…',
-  aiLoginGenspark: 'Bei  anmelden',
+  aiLoginGenspark: 'Anmelden',
   aiModel: 'Modell',
   aiCancel: 'Abbrechen',
   aiSave: 'Speichern',
@@ -70,7 +70,7 @@ export const de = {
   aiNetworkError:
     'Netzwerkproblem: Der KI-Dienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut',
   aiCreditsExhausted:
-    'Deine -Credits sind aufgebraucht. Lade unter genspark.ai/pricing auf und versuche es erneut',
+    'Deine Credits sind aufgebraucht. Lade unter genspark.ai/pricing auf und versuche es erneut',
   aiToolWorkbookContext: 'Arbeitsmappeninformationen lesen',
   aiToolReadRange: 'Bereich lesen',
   aiToolReadRangeOf: 'Bereich {range} lesen',

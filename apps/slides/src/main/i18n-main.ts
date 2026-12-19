@@ -89,7 +89,7 @@ export const tMain = createI18n({
     errGskNotLoggedIn: '未登录 :请点击下方「登录 」完成登录后重试',
     errNoApiKey: '未配置 {provider} 的 API Key',
     errNoModel: '未配置模型名称',
-    errGskCli: 'gsk 未登录:请先运行 gsk login 登录  账号',
+    errGskCli: 'gsk 未登录:请先运行 gsk login 登录账号',
     errNoDeckAppend:
       '当前没有可追加的文稿（会话不存在）。请先用 mode:"replace" 生成首页，或改用原生工具新增页面。',
     errAppendFailed: '追加失败：{reason}',
@@ -215,11 +215,10 @@ export const tMain = createI18n({
     errParseFailed: 'Failed to parse file',
     errImageNoText: 'Image attachments have no text; the image is sent along with the user message',
     errNotImage: 'not a supported image type',
-    errGskNotLoggedIn:
-      'Not signed in to : click “Sign in to ” below, sign in, then retry',
+    errGskNotLoggedIn: 'Not signed in to : click “Sign in to ” below, sign in, then retry',
     errNoApiKey: 'No API key configured for {provider}',
     errNoModel: 'No model name configured',
-    errGskCli: 'gsk not signed in: run gsk login to sign in to your  account first',
+    errGskCli: 'gsk not signed in: run gsk login to sign in to your account first',
     errNoDeckAppend:
       'No deck to append to (session missing). Generate the first page with mode:"replace" or add pages with the native tools.',
     errAppendFailed: 'Append failed: {reason}',
@@ -486,7 +485,7 @@ export const tMain = createI18n({
       ' oturumu açılmamış: aşağıdaki “’a giriş yap” düğmesine tıklayıp oturum açın, sonra yeniden deneyin',
     errNoApiKey: '{provider} için API anahtarı yapılandırılmamış',
     errNoModel: 'Model adı yapılandırılmamış',
-    errGskCli: 'gsk oturumu açık değil: önce gsk login ile  hesabınıza giriş yapın',
+    errGskCli: 'gsk oturumu açık değil: önce gsk login ile hesabınıza giriş yapın',
     errNoDeckAppend:
       'Eklenecek sunu yok (oturum eksik). İlk sayfayı mode:"replace" ile oluşturun veya yerel araçlarla sayfa ekleyin.',
     errAppendFailed: 'Ekleme başarısız: {reason}',
@@ -615,11 +614,11 @@ export const tMain = createI18n({
       'A képmellékletek nem tartalmaznak szöveget; a kép a felhasználó üzenetével együtt kerül elküldésre',
     errNotImage: 'nem támogatott képtípus',
     errGskNotLoggedIn:
-      'Nem vagy bejelentkezve a Gensparkba: kattints alább a „Bejelentkezés a Gensparkba” gombra, jelentkezz be, majd próbáld újra',
+      'Nem vagy bejelentkezve: kattints alább a „Bejelentkezés” gombra, jelentkezz be, majd próbáld újra',
     errNoApiKey: 'Nincs API-kulcs beállítva a következőhöz: {provider}',
     errNoModel: 'Nincs modellnév beállítva',
     errGskCli:
-      'A gsk nincs bejelentkezve: futtasd a gsk login parancsot, hogy előbb bejelentkezz a -fiókodba',
+      'A gsk nincs bejelentkezve: futtasd a gsk login parancsot, hogy előbb bejelentkezz a fiókodba',
     errNoDeckAppend:
       'Nincs bemutató, amihez hozzá lehetne adni (a munkamenet hiányzik). Az első oldalt a mode:"replace" móddal generáld, vagy adj hozzá oldalakat a natív eszközökkel.',
     errAppendFailed: 'Hozzáadás sikertelen: {reason}',
@@ -891,8 +890,7 @@ export const tMain = createI18n({
       '에 로그인되어 있지 않습니다. 아래 " 로그인"을 눌러 로그인한 뒤 다시 시도하세요',
     errNoApiKey: '{provider}의 API 키가 설정되지 않았습니다',
     errNoModel: '모델 이름이 설정되지 않았습니다',
-    errGskCli:
-      'gsk가 로그인되어 있지 않습니다. 먼저 gsk login을 실행해  계정에 로그인하세요',
+    errGskCli: 'gsk가 로그인되어 있지 않습니다. 먼저 gsk login을 실행해  계정에 로그인하세요',
     errNoDeckAppend:
       '추가할 수 있는 문서가 없습니다(세션 없음). 먼저 mode:"replace"로 첫 페이지를 생성하거나 네이티브 도구로 페이지를 추가하세요.',
     errAppendFailed: '추가 실패: {reason}',
@@ -1025,8 +1023,7 @@ export const tMain = createI18n({
       'Non connecté à  : cliquez sur « Se connecter à  » ci-dessous, connectez-vous puis réessayez',
     errNoApiKey: 'Aucune clé API configurée pour {provider}',
     errNoModel: 'Aucun nom de modèle configuré',
-    errGskCli:
-      "gsk non connecté : exécutez d'abord gsk login pour vous connecter à votre compte ",
+    errGskCli: "gsk non connecté : exécutez d'abord gsk login pour vous connecter à votre compte ",
     errNoDeckAppend:
       'Aucune présentation à compléter (session inexistante). Générez d\'abord la première page avec mode:"replace" ou ajoutez des pages avec les outils natifs.',
     errAppendFailed: "Échec de l'ajout : {reason}",
@@ -1165,7 +1162,7 @@ export const tMain = createI18n({
     errNoApiKey: 'Kein API-Schlüssel für {provider} konfiguriert',
     errNoModel: 'Kein Modellname konfiguriert',
     errGskCli:
-      'gsk nicht angemeldet: Führen Sie zuerst gsk login aus, um sich bei Ihrem -Konto anzumelden',
+      'gsk nicht angemeldet: Führen Sie zuerst gsk login aus, um sich bei Ihrem Konto anzumelden',
     errNoDeckAppend:
       'Keine Präsentation zum Anfügen vorhanden (Sitzung fehlt). Generieren Sie zuerst die erste Seite mit mode:"replace" oder fügen Sie Seiten mit den nativen Tools hinzu.',
     errAppendFailed: 'Anfügen fehlgeschlagen: {reason}',
@@ -1432,11 +1429,10 @@ export const tMain = createI18n({
     errImageNoText:
       'สิ่งที่แนบเป็นรูปภาพไม่มีข้อความ รูปถูกส่งไปพร้อมข้อความของผู้ใช้แล้ว โปรดดูรูปโดยตรง',
     errNotImage: 'ไม่ใช่ชนิดรูปภาพที่รองรับ',
-    errGskNotLoggedIn:
-      'ยังไม่ได้ลงชื่อเข้าใช้ : แตะ “ลงชื่อเข้าใช้ ” ด้านล่าง แล้วลองอีกครั้ง',
+    errGskNotLoggedIn: 'ยังไม่ได้ลงชื่อเข้าใช้ : แตะ “ลงชื่อเข้าใช้ ” ด้านล่าง แล้วลองอีกครั้ง',
     errNoApiKey: 'ยังไม่ได้ตั้งค่า API Key ของ {provider}',
     errNoModel: 'ยังไม่ได้ตั้งค่าชื่อโมเดล',
-    errGskCli: 'gsk ยังไม่ได้เข้าสู่ระบบ: โปรดรัน gsk login เพื่อเข้าสู่ระบบบัญชี  ก่อน',
+    errGskCli: 'gsk ยังไม่ได้เข้าสู่ระบบ: โปรดรัน gsk login เพื่อเข้าสู่ระบบบัญชี ก่อน',
     errNoDeckAppend:
       'ไม่มีเอกสารให้เพิ่มต่อท้าย (ไม่มีเซสชัน) โปรดสร้างหน้าแรกด้วย mode:"replace" ก่อน หรือใช้เครื่องมือเนทีฟเพิ่มหน้าแทน',
     errAppendFailed: 'เพิ่มต่อท้ายไม่สำเร็จ: {reason}',
@@ -1698,12 +1694,10 @@ export const tMain = createI18n({
     errImageNoText:
       'Вложения-изображения не содержат текста; изображение отправлено вместе с сообщением пользователя, просто посмотрите на него',
     errNotImage: 'неподдерживаемый тип изображения',
-    errGskNotLoggedIn:
-      'Вы не вошли в : нажмите «Войти в » ниже, войдите и повторите попытку',
+    errGskNotLoggedIn: 'Вы не вошли в : нажмите «Войти в » ниже, войдите и повторите попытку',
     errNoApiKey: 'API-ключ для {provider} не настроен',
     errNoModel: 'Не указано имя модели',
-    errGskCli:
-      'gsk не авторизован: сначала выполните gsk login, чтобы войти в учётную запись ',
+    errGskCli: 'gsk не авторизован: сначала выполните gsk login, чтобы войти в учётную запись ',
     errNoDeckAppend:
       'Нет презентации для добавления страниц (сессия отсутствует). Сначала создайте первую страницу с mode:"replace" или добавьте страницы нативными инструментами.',
     errAppendFailed: 'Сбой добавления: {reason}',
@@ -1834,8 +1828,7 @@ export const tMain = createI18n({
     errImageNoText:
       'المرفقات من نوع الصور لا توفر نصًا؛ وقد أُرسلت الصورة مع رسالة المستخدم، يكفي النظر إليها مباشرة',
     errNotImage: 'ليس نوع صورة مدعومًا',
-    errGskNotLoggedIn:
-      'لم تسجّل الدخول إلى : انقر على «تسجيل الدخول إلى » أدناه ثم أعد المحاولة',
+    errGskNotLoggedIn: 'لم تسجّل الدخول إلى : انقر على «تسجيل الدخول إلى » أدناه ثم أعد المحاولة',
     errNoApiKey: 'لم يتم تكوين مفتاح API لـ {provider}',
     errNoModel: 'لم يتم تكوين اسم النموذج',
     errGskCli: 'gsk غير مسجَّل الدخول: شغّل gsk login أولًا لتسجيل الدخول إلى حساب ',
@@ -1966,8 +1959,7 @@ export const tMain = createI18n({
     errImageNoText:
       'Anexos de imagem não têm texto; a imagem é enviada junto com a mensagem do usuário',
     errNotImage: 'não é um tipo de imagem suportado',
-    errGskNotLoggedIn:
-      'Não conectado ao : clique em “Entrar no ” abaixo, entre e tente novamente',
+    errGskNotLoggedIn: 'Não conectado ao : clique em “Entrar no ” abaixo, entre e tente novamente',
     errNoApiKey: 'Nenhuma chave de API configurada para {provider}',
     errNoModel: 'Nenhum nome de modelo configurado',
     errGskCli: 'gsk não conectado: execute gsk login primeiro para entrar na sua conta ',
@@ -2245,8 +2237,7 @@ export const tMain = createI18n({
       'Nie zalogowano do : kliknij „Zaloguj się do ” poniżej, zaloguj się i spróbuj ponownie',
     errNoApiKey: 'Nie skonfigurowano klucza API dla {provider}',
     errNoModel: 'Nie skonfigurowano nazwy modelu',
-    errGskCli:
-      'gsk nie jest zalogowany: najpierw uruchom gsk login, aby zalogować się na konto ',
+    errGskCli: 'gsk nie jest zalogowany: najpierw uruchom gsk login, aby zalogować się na konto ',
     errNoDeckAppend:
       'Brak prezentacji do rozszerzenia (brak sesji). Najpierw wygeneruj pierwszą stronę z mode:"replace" albo dodaj strony narzędziami natywnymi.',
     errAppendFailed: 'Dołączanie nie powiodło się: {reason}',
@@ -2515,8 +2506,7 @@ export const tMain = createI18n({
       'Niet aangemeld bij : klik hieronder op “Aanmelden bij ”, meld u aan en probeer het opnieuw',
     errNoApiKey: 'Geen API-sleutel geconfigureerd voor {provider}',
     errNoModel: 'Geen modelnaam geconfigureerd',
-    errGskCli:
-      'gsk is niet aangemeld: voer eerst gsk login uit om u aan te melden bij uw -account',
+    errGskCli: 'gsk is niet aangemeld: voer eerst gsk login uit om u aan te melden bij uw account',
     errNoDeckAppend:
       'Geen presentatie om aan toe te voegen (sessie ontbreekt). Genereer eerst de eerste pagina met mode:"replace" of voeg pagina\'s toe met de native tools.',
     errAppendFailed: 'Toevoegen mislukt: {reason}',
@@ -2645,12 +2635,10 @@ export const tMain = createI18n({
     errParseFailed: 'Gagal menghurai fail',
     errImageNoText: 'Lampiran imej tiada teks; imej dihantar bersama mesej pengguna',
     errNotImage: 'bukan jenis imej yang disokong',
-    errGskNotLoggedIn:
-      'Belum log masuk ke : klik “Log masuk ke ” di bawah, kemudian cuba lagi',
+    errGskNotLoggedIn: 'Belum log masuk ke : klik “Log masuk ke ” di bawah, kemudian cuba lagi',
     errNoApiKey: 'Kunci API untuk {provider} belum dikonfigurasikan',
     errNoModel: 'Nama model belum dikonfigurasikan',
-    errGskCli:
-      'gsk belum log masuk: jalankan gsk login dahulu untuk log masuk ke akaun  anda',
+    errGskCli: 'gsk belum log masuk: jalankan gsk login dahulu untuk log masuk ke akaun  anda',
     errNoDeckAppend:
       'Tiada persembahan untuk ditambah (sesi tidak wujud). Jana halaman pertama dengan mode:"replace" dahulu, atau tambah halaman dengan alat asli.',
     errAppendFailed: 'Gagal menambah: {reason}',
@@ -2781,7 +2769,7 @@ export const tMain = createI18n({
     errGskNotLoggedIn: 'לא מחובר ל-: לחץ על "התחבר ל-" למטה, התחבר ונסה שוב',
     errNoApiKey: 'לא הוגדר מפתח API עבור {provider}',
     errNoModel: 'לא הוגדר שם מודל',
-    errGskCli: 'gsk אינו מחובר: הרץ תחילה gsk login כדי להיכנס לחשבון  שלך',
+    errGskCli: 'gsk אינו מחובר: הרץ תחילה gsk login כדי להיכנס לחשבון שלך',
     errNoDeckAppend:
       'אין מצגת להוסיף אליה (הפעלה חסרה). צור תחילה את העמוד הראשון עם mode:"replace" או הוסף עמודים בכלים המקוריים.',
     errAppendFailed: 'ההוספה נכשלה: {reason}',
@@ -2912,7 +2900,7 @@ export const tMain = createI18n({
       ' में साइन इन नहीं है: नीचे “ में साइन इन करें” पर क्लिक करें, साइन इन करें और फिर से कोशिश करें',
     errNoApiKey: '{provider} के लिए कोई API कुंजी कॉन्फ़िगर नहीं है',
     errNoModel: 'कोई मॉडल नाम कॉन्फ़िगर नहीं है',
-    errGskCli: 'gsk साइन इन नहीं है: पहले gsk login चलाकर अपने  खाते में साइन इन करें',
+    errGskCli: 'gsk साइन इन नहीं है: पहले gsk login चलाकर अपने खाते में साइन इन करें',
     errNoDeckAppend:
       'जोड़ने के लिए कोई प्रस्तुति नहीं है (सत्र मौजूद नहीं)। पहले mode:"replace" से पहला पृष्ठ बनाएँ, या नेटिव टूल से पृष्ठ जोड़ें।',
     errAppendFailed: 'जोड़ना विफल: {reason}',
@@ -3042,7 +3030,7 @@ export const tMain = createI18n({
     errGskNotLoggedIn: '未登入 :請點擊下方「登入 」完成登入後重試',
     errNoApiKey: '未設定 {provider} 的 API Key',
     errNoModel: '未設定模型名稱',
-    errGskCli: 'gsk 未登入:請先執行 gsk login 登入  帳號',
+    errGskCli: 'gsk 未登入:請先執行 gsk login 登入帳號',
     errNoDeckAppend:
       '目前沒有可附加的簡報（工作階段不存在）。請先用 mode:"replace" 產生首頁，或改用原生工具新增頁面。',
     errAppendFailed: '附加失敗：{reason}',

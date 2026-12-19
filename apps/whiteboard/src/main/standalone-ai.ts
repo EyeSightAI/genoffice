@@ -66,7 +66,7 @@ export function registerStandaloneAi(): void {
     }
     const apiKey = gskApiKey()
     if (!apiKey) {
-      send({ type: 'error', error: 'Sign in to  first.' })
+      send({ type: 'error', error: 'Sign in first.' })
       return
     }
     const controller = new AbortController()

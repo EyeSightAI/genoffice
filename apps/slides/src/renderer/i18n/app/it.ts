@@ -461,8 +461,7 @@ export const it = {
   appSettingsChecking: 'Verifica in corso…',
   appSettingsLoggedIn: 'Accesso effettuato',
   appSettingsLoggedInEmail: 'Accesso effettuato: {email}',
-  appSettingsLoggedOut:
-    'Accesso non effettuato (le funzionalità IA richiedono un account )',
+  appSettingsLoggedOut: 'Accesso non effettuato (le funzionalità IA richiedono un account )',
   appSettingsLoginPending: "In attesa dell'accesso dal browser…",
   appSettingsLogin: 'Accedi a ',
   appSettingsModel: 'Modello',

@@ -50,11 +50,11 @@ export const en = {
   aiFileTooltip:
     'SHA-256 {sha}\nSaving rewrites only the edited entries; everything else is preserved.',
   aiFileMeta: '{sheets} sheets · {entries} entries',
-  aiGensparkAccount: ' account',
+  aiGensparkAccount: 'account',
   aiAccountChecking: 'Checking…',
   aiLoggedIn: 'Signed in',
   aiLoggedInAs: 'Signed in: {email}',
-  aiNotLoggedIn: 'Not signed in (AI features require a  account)',
+  aiNotLoggedIn: 'Not signed in (AI features require a account)',
   aiWaitingBrowserLogin: 'Waiting for browser sign-in…',
   aiLoginGenspark: 'Sign in to ',
   aiModel: 'Model',

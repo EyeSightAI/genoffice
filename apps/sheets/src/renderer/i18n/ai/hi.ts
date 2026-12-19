@@ -54,7 +54,7 @@ export const hi = {
   aiAccountChecking: 'जांच हो रही है…',
   aiLoggedIn: 'साइन इन किया गया',
   aiLoggedInAs: 'साइन इन: {email}',
-  aiNotLoggedIn: 'साइन इन नहीं है (AI सुविधाओं के लिए  खाता आवश्यक है)',
+  aiNotLoggedIn: 'साइन इन नहीं है (AI सुविधाओं के लिए खाता आवश्यक है)',
   aiWaitingBrowserLogin: 'ब्राउज़र में साइन इन की प्रतीक्षा…',
   aiLoginGenspark: ' में साइन इन करें',
   aiModel: 'मॉडल',

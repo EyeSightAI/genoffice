@@ -450,7 +450,7 @@ export const cs = {
   appSettingsLoggedInEmail: 'Přihlášeno: {email}',
   appSettingsLoggedOut: 'Nepřihlášeno (funkce AI vyžadují účet )',
   appSettingsLoginPending: 'Čeká se na přihlášení v prohlížeči…',
-  appSettingsLogin: 'Přihlásit se ke Gensparku',
+  appSettingsLogin: 'Přihlásit se',
   appSettingsModel: 'Model',
   appSettingsCancel: 'Zrušit',
   appSettingsSave: 'Uložit',

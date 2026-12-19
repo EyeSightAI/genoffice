@@ -16,7 +16,7 @@ export const ko = {
   aiQcPageFailed: '{n}페이지: 검사 실패({error})',
   aiQcPageSkipped: '{n}페이지: 자동 레이아웃 검사 건너뜀',
   aiQcStopped: '레이아웃 검사를 중지했습니다',
-  aiGskLoginBtn: ' 로그인',
+  aiGskLoginBtn: '로그인',
   aiGskLoginOk: '에 로그인했습니다',
   aiPanelTitle: 'AI 助手',
   aiOpenAssistant: 'AI 도우미 열기',

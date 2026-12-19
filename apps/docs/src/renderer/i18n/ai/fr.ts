@@ -132,8 +132,7 @@ export const fr = {
   aiOverloadedError: "Le service d'IA est actuellement surchargé — réessayez dans un instant",
   aiNetworkError:
     'Problème réseau : impossible de joindre le service IA. Vérifiez votre connexion et réessayez',
-  aiCreditsExhausted:
-    'Vos crédits  sont épuisés. Rechargez sur genspark.ai/pricing puis réessayez',
+  aiCreditsExhausted: 'Vos crédits  sont épuisés. Rechargez sur genspark.ai/pricing puis réessayez',
   aiSumReadAttachment: 'Lire la pièce jointe',
   aiSumImageAttachment: 'Pièce jointe image {name}',
   aiSumRead: 'Lire {name}',

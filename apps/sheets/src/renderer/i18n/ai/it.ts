@@ -5,7 +5,7 @@ export const it = {
   aiEmptyBuildTitle: "Lascia che l'IA costruisca questa cartella di lavoro",
   aiEmptyBuildBody: 'Descrivi la tabella, i dati o il grafico che ti servono: l’IA li crea subito.',
   aiGskLoginBtn: 'Accedi a ',
-  aiGskLoginOk: 'Accesso a  effettuato',
+  aiGskLoginOk: 'Accesso effettuato',
   aiUndelivered: 'Non inviato',
   aiRetry: 'Riprova',
   aiOpenAssistant: "Apri l'assistente IA",
@@ -68,8 +68,7 @@ export const it = {
   aiOverloadedError: 'Il servizio IA è momentaneamente sovraccarico — riprova tra poco',
   aiNetworkError:
     'Problema di rete: impossibile raggiungere il servizio IA. Controlla la connessione e riprova',
-  aiCreditsExhausted:
-    'I tuoi crediti  sono esauriti. Ricarica su genspark.ai/pricing e riprova',
+  aiCreditsExhausted: 'I tuoi crediti  sono esauriti. Ricarica su genspark.ai/pricing e riprova',
   aiToolWorkbookContext: 'Lettura delle informazioni della cartella di lavoro',
   aiToolReadRange: "Lettura dell'intervallo",
   aiToolReadRangeOf: "Lettura dell'intervallo {range}",

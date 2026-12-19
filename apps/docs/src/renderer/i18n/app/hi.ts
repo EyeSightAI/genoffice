@@ -516,7 +516,7 @@ export const hi = {
   appChecking: 'जाँच हो रही है…',
   appLoggedIn: 'साइन इन किया गया',
   appLoggedInEmail: 'साइन इन: {email}',
-  appNotLoggedIn: 'साइन इन नहीं किया गया (AI सुविधाओं के लिए  खाता आवश्यक है)',
+  appNotLoggedIn: 'साइन इन नहीं किया गया (AI सुविधाओं के लिए खाता आवश्यक है)',
   appWaitingBrowserLogin: 'ब्राउज़र साइन-इन की प्रतीक्षा हो रही है…',
   appLoginGenspark: ' में साइन इन करें',
   appModel: 'मॉडल',

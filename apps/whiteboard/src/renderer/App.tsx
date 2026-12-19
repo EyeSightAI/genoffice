@@ -10,7 +10,7 @@ import {
 } from 'react'
 import {
   IS_MAC_PLATFORM,
-  GensparkMark,
+  AI,
   aiPanelInitiallyOpen,
   rememberAiPanelOpen,
   useAiPanelPrefs,
@@ -2244,7 +2244,7 @@ export function App({ initial, api }: { initial: Snapshot; api: WhiteboardApi })
                   setAiOpen((value) => !value)
                 }}
               >
-                <GensparkMark size={20} />
+                <AI size={20} />
               </button>
             )}
             <Button

@@ -528,7 +528,7 @@ export const nl = {
   appChecking: 'Controleren…',
   appLoggedIn: 'Aangemeld',
   appLoggedInEmail: 'Aangemeld: {email}',
-  appNotLoggedIn: 'Niet aangemeld (AI-functies vereisen een -account)',
+  appNotLoggedIn: 'Niet aangemeld (AI-functies vereisen een account)',
   appWaitingBrowserLogin: 'Wachten op aanmelding in de browser…',
   appLoginGenspark: 'Aanmelden bij ',
   appModel: 'Model',

@@ -25,8 +25,8 @@ export const AI_MEDIA_PROVIDERS: AiMediaProviderMeta[] = [
   {
     id: 'genspark',
     label: 'Genspark',
-    description: 'Image generation, media analysis and search through your  sign-in',
-    keyPlaceholder: 'Not required - sign in to ',
+    description: 'Image generation, media analysis and search through your sign-in',
+    keyPlaceholder: 'Not required - sign in',
     defaultBaseUrl: '',
     imageProtocol: 'openai-images',
     imageModels: [],

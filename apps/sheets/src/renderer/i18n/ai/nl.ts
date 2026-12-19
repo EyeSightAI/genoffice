@@ -55,7 +55,7 @@ export const nl = {
   aiAccountChecking: 'Controleren…',
   aiLoggedIn: 'Aangemeld',
   aiLoggedInAs: 'Aangemeld: {email}',
-  aiNotLoggedIn: 'Niet aangemeld (AI-functies vereisen een -account)',
+  aiNotLoggedIn: 'Niet aangemeld (AI-functies vereisen een account)',
   aiWaitingBrowserLogin: 'Wachten op aanmelding in de browser…',
   aiLoginGenspark: 'Aanmelden bij ',
   aiModel: 'Model',
@@ -70,7 +70,7 @@ export const nl = {
   aiNetworkError:
     'Netwerkprobleem: kan de AI-service niet bereiken. Controleer je verbinding en probeer het opnieuw',
   aiCreditsExhausted:
-    'Je -credits zijn op. Waardeer op via genspark.ai/pricing en probeer het opnieuw',
+    'Je credits zijn op. Waardeer op via genspark.ai/pricing en probeer het opnieuw',
   aiToolWorkbookContext: 'Werkmapgegevens lezen',
   aiToolReadRange: 'Bereik lezen',
   aiToolReadRangeOf: 'Bereik {range} lezen',

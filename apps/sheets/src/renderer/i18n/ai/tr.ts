@@ -51,11 +51,11 @@ export const tr = {
   aiFileTooltip:
     'SHA-256 {sha}\nKaydetme yalnızca düzenlenen girdileri yeniden yazar; diğer her şey korunur.',
   aiFileMeta: '{sheets} sayfa · {entries} girdi',
-  aiGensparkAccount: ' hesabı',
+  aiGensparkAccount: 'hesabı',
   aiAccountChecking: 'Denetleniyor…',
   aiLoggedIn: 'Oturum açıldı',
   aiLoggedInAs: 'Oturum açıldı: {email}',
-  aiNotLoggedIn: 'Oturum açılmadı (AI özellikleri bir  hesabı gerektirir)',
+  aiNotLoggedIn: 'Oturum açılmadı (AI özellikleri bir hesabı gerektirir)',
   aiWaitingBrowserLogin: 'Tarayıcıda oturum açılması bekleniyor…',
   aiLoginGenspark: '’ta oturum aç',
   aiModel: 'Model',

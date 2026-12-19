@@ -410,7 +410,7 @@ export async function jsonBodyInsteadOfSse(
 
 /**
  * A non-SSE JSON reply whose text is the gateway's credits-exhausted notice
- * (: "Your  credits have been exhausted…") surfaces as a typed
+ * (: "Your credits have been exhausted…") surfaces as a typed
  * error so the apps show a localized "top up" message (errorCode 'credits')
  * instead of the English notice as a normal assistant reply.
  */
