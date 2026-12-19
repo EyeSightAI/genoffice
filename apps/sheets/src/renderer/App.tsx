@@ -1447,7 +1447,7 @@ export function App({
   // Display history survives restarts via localStorage; the AgentLoop's model
   // context does not, so restored turns are read-only transcript.
   const [chat, setChat] = useState<readonly AiChatMessage[]>([])
-  // A browser-approved Genspark login landed (from the chat's sign-in button
+  // A browser-approved  login landed (from the chat's sign-in button
   // or any other surface): confirm it where the user is and retire the inline
   // sign-in buttons — nothing else in an editor view changes visibly on login.
   useEffect(
@@ -1922,8 +1922,8 @@ export function App({
           })
           // Signed-out failures get an inline sign-in button; detected via
           // gsk status rather than matching the localized error text — but only
-          // when Genspark is the provider: a BYOK user's error (e.g. their own
-          // provider's rate limit) must not advertise a Genspark sign-in (genoffice#1948)
+          // when  is the provider: a BYOK user's error (e.g. their own
+          // provider's rate limit) must not advertise a  sign-in (genoffice#1948)
           void window.desktopApi
             .aiGskStatus()
             .then((status) => {

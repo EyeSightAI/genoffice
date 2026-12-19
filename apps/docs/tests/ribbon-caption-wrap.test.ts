@@ -37,7 +37,7 @@ describe('keepsOneLine', () => {
   })
 
   it('keeps the product name whole', () => {
-    expect(keepsOneLine('Genspark AI')).toBe(true)
+    expect(keepsOneLine('AI 助手')).toBe(true)
   })
 
   it('lets a caption of Latin words fold', () => {

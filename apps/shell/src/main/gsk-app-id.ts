@@ -6,7 +6,7 @@ function normalize(raw: unknown): string | null {
   return APP_ID.test(id) ? id : null
 }
 
-/** Read the build-injected Genspark app id from packaged app metadata. */
+/** Read the build-injected  app id from packaged app metadata. */
 export function extractGskAppId(pkg: unknown): string | null {
   if (!pkg || typeof pkg !== 'object') return null
   const raw = (pkg as Record<string, unknown>).genofficeGskApp

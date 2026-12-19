@@ -65,7 +65,7 @@
 }
 
 /* 15px, not the pill's nominal 16: vendor marks are solid and fill their box edge to
-   edge, so at 16 they drew a size larger than the lined 16px icons of Genspark's pills */
+   edge, so at 16 they drew a size larger than the lined 16px icons of 's pills */
 .ai-model-chip .gs-provider-logo {
   width: 15px;
   height: 15px;

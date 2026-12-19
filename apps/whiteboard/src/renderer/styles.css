@@ -1222,9 +1222,9 @@ kbd {
   color: var(--toolbar-label);
 }
 
-/* the Genspark mark is a solid brand badge, not a line glyph: in glyph grey
+/* the  mark is a solid brand badge, not a line glyph: in glyph grey
    it reads as disabled, so it keeps full text ink (as in Docs) */
-.icon-button[aria-label='Genspark AI'] {
+.icon-button[aria-label='AI 助手'] {
   color: var(--text);
 }
 
@@ -1269,8 +1269,8 @@ kbd {
   color: var(--on-accent);
 }
 /* the AI entry shows its open pane with the pressed plate, as in Docs */
-.icon-button[aria-label='Genspark AI'][aria-pressed='true'],
-.icon-button[aria-label='Genspark AI'][aria-pressed='true']:hover:not(:disabled) {
+.icon-button[aria-label='AI 助手'][aria-pressed='true'],
+.icon-button[aria-label='AI 助手'][aria-pressed='true']:hover:not(:disabled) {
   background: var(--toolbar-pressed);
   color: var(--text);
 }

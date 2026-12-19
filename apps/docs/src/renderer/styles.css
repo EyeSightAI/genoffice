@@ -724,7 +724,7 @@ html.genoffice-popover-open .ribbon-tabs {
   box-shadow: var(--docs-shadow-badge);
 }
 
-/* Genspark brand logo (Ribbon AI button and AI panel title) */
+/*  brand logo (Ribbon AI button and AI panel title) */
 .genspark-badge {
   display: block;
   width: 22px;
@@ -1158,7 +1158,7 @@ html.genoffice-popover-open .ribbon-tabs {
   background: var(--active-bg);
 }
 
-/* The Genspark AI entry keeps a black label even while the panel is open. */
+/* The AI 助手 entry keeps a black label even while the panel is open. */
 .rb-big.ai-entry.active {
   color: var(--text);
 }
@@ -1708,7 +1708,7 @@ html.genoffice-popover-open .ribbon-tabs {
 }
 
 /* line spacing dropdown */
-/* Home-tab Genspark AI entry: black circular "+" badge with a dropdown caret,
+/* Home-tab AI 助手 entry: black circular "+" badge with a dropdown caret,
    brand label below (mirrors the sheets Home ribbon). */
 /* AI feature buttons next to the entry: purple glyphs, label below */
 .ai-feature-icon {
@@ -11506,7 +11506,7 @@ body.docs-crop-active
   color: var(--color-brand-secondary);
 }
 
-/* in the composer footer the pill is one of the 36px controls (Genspark's
+/* in the composer footer the pill is one of the 36px controls ('s
    toggle pill: a mark, then the label); the one in the selection row above
    keeps the small size */
 .ai-input-footer .ai-track-btn {
@@ -11523,7 +11523,7 @@ body.docs-crop-active
   flex-shrink: 0;
 }
 
-/* switched off it is still a live control: the secondary ink of Genspark's
+/* switched off it is still a live control: the secondary ink of 's
    Auto Prompt toggle, a step darker than the grey kept for hints and disabled things */
 .ai-input-footer .ai-track-btn:not(.on) {
   border-color: var(--ai-chip-border);
@@ -11536,7 +11536,7 @@ body.docs-crop-active
   color: var(--color-text-secondary);
 }
 
-/* switched on: Genspark's active toggle — a tenth of the blue behind, the blue itself on the outline and ink */
+/* switched on: 's active toggle — a tenth of the blue behind, the blue itself on the outline and ink */
 .ai-input-footer .ai-track-btn.on {
   border-color: var(--color-brand-secondary);
   background: color-mix(in srgb, var(--color-brand-secondary) 10%, transparent);
@@ -11721,7 +11721,7 @@ body.docs-crop-active
 .ai-attachments {
   display: flex;
   gap: 8px;
-  /* single row inside the prompt box, above the textarea (Genspark composer style):
+  /* single row inside the prompt box, above the textarea ( composer style):
      extra images run past the box edge and scroll horizontally.
      scroll (not auto) + zero bottom padding: the always-present 4px scrollbar lane
      doubles as the bottom padding, so overflowing never grows the strip and
@@ -11829,7 +11829,7 @@ body.docs-crop-active
   background: var(--bg-content);
 }
 
-/* the type icon sits in its own bordered white tile, like the Genspark card */
+/* the type icon sits in its own bordered white tile, like the  card */
 .ai-attachment-card-icon {
   display: flex;
   flex-shrink: 0;
@@ -12159,7 +12159,7 @@ body.docs-crop-active
   background: var(--surface);
 }
 
-/* Genspark DS modal footer buttons: secondary = bg-subtle, primary = black (#232425) */
+/*  DS modal footer buttons: secondary = bg-subtle, primary = black (#232425) */
 .modal-actions button {
   display: inline-flex;
   align-items: center;
@@ -12293,7 +12293,7 @@ body.docs-crop-active
   margin-top: 18px;
 }
 
-/* ---- Genspark DS form dialogs (password prompts + Protect Document) ---- */
+/* ----  DS form dialogs (password prompts + Protect Document) ---- */
 
 .modal.gs-form {
   padding: 24px;
@@ -12654,7 +12654,7 @@ body.docs-crop-active
 }
 
 /* checkbox / radio rows: the native input is visually replaced by the .ctl
-   box (18px, black checked state per the Genspark DS palette) */
+   box (18px, black checked state per the  DS palette) */
 .protect-dialog label.protect-check {
   position: relative;
   display: flex;
@@ -20806,7 +20806,7 @@ span[data-ea-brackets='curly']::after {
   color: var(--docs-pg-label);
 }
 
-/* The Genspark mark is a solid brand badge (fill: currentColor), not a line
+/* The  mark is a solid brand badge (fill: currentColor), not a line
    glyph: in the grey glyph ink above it read as a disabled control, worst on
    the pressed plate. Keep it full-strength text ink. Only the bare mark — the
    AI feature icons beside it sit in .ai-feature-icon and keep their colours. */
@@ -20820,7 +20820,7 @@ span[data-ea-brackets='curly']::after {
 }
 
 /* AI pane: a white reading surface, as the assistant panes of Word, Google
-   Docs and Genspark are; the hairlines are the chrome's */
+   Docs and  are; the hairlines are the chrome's */
 .ai-panel {
   border-left-color: var(--docs-pg-hairline);
   border-right-color: var(--docs-pg-hairline);
@@ -21005,7 +21005,7 @@ span[data-ea-brackets='curly']::after {
 }
 
 /* fixed glyph row (22px glyph + 3px plate padding each side), so a smaller
-   glyph (Genspark, Styles) centres on the same line and never lifts its
+   glyph (, Styles) centres on the same line and never lifts its
    caption */
 .ribbon-body .rb-big-icon {
   min-height: 28px;
@@ -21293,7 +21293,7 @@ span[data-ea-brackets='curly']::after {
   stroke: currentColor;
 }
 
-/* Genspark's mark is a solid square: at 22px it outweighs the ~14px line
+/* 's mark is a solid square: at 22px it outweighs the ~14px line
    glyphs around it. 18px reads at the same weight (width unchanged). */
 .ribbon-body .rb-big-icon > svg[width='26'] {
   width: 18px;

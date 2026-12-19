@@ -11,7 +11,7 @@ import type { McpToolDefinition } from '../mcp-server'
 
 /**
  * Whiteboard tools for the MCP server: read the board in an open whiteboard tab and
- * change it with the operations the editor's own Genspark panel uses. A whiteboard
+ * change it with the operations the editor's own  panel uses. A whiteboard
  * has no blank session of its own here; the tools address a tab the user has open.
  */
 

@@ -1,5 +1,5 @@
 /**
- * UToOffice's own Genspark identity: device-code login (office_addin_auth,
+ * UToOffice's own  identity: device-code login (office_addin_auth,
  * app_type=genoffice) minting a gsk API key named "genoffice" — the key_name
  * lands in billing as billing_tag, attributing all traffic (incl. gsk CLI
  * subprocesses) to UToOffice. Stored in ~/.genoffice/auth.json, deliberately

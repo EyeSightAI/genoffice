@@ -9,7 +9,7 @@ export const AI_SEARCH_PROVIDERS: AiSearchProviderMeta[] = [
   {
     id: 'genspark',
     label: 'Genspark',
-    keyPlaceholder: 'Not required - sign in to Genspark',
+    keyPlaceholder: 'Not required - sign in to ',
     imageSearch: true,
   },
   { id: 'serper', label: 'Serper', keyPlaceholder: 'Serper API key', imageSearch: true },
@@ -64,7 +64,7 @@ export function resolveAiSearchSettings(
 
 /**
  * Parallel and Keenable can run keylessly; other custom providers require a key or fall back
- * to Genspark.
+ * to .
  */
 export function activeSearchProvider(settings: Pick<AiSettings, 'search'>): AiSearchProviderId {
   const search = settings.search

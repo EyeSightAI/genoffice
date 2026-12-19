@@ -1392,7 +1392,7 @@ button {
 
 /* ── Encrypted document password ── */
 
-/* ---- encrypted-PDF password dialog (Genspark DS form dialog, matching the
+/* ---- encrypted-PDF password dialog ( DS form dialog, matching the
    docs PasswordDialog and mockups/protect-dialogs-genspark.html §1/2) ---- */
 
 /* base .pdf-modal-mask (defined below) top-aligns dialogs; this one centers */
@@ -2116,7 +2116,7 @@ button {
   column-gap: 16px;
 }
 
-/* Genspark DS modal footer buttons: secondary = bg-subtle, primary = black (#232425) */
+/*  DS modal footer buttons: secondary = bg-subtle, primary = black (#232425) */
 .pdf-modal-btn {
   display: inline-flex;
   align-items: center;
@@ -4178,7 +4178,7 @@ button {
   white-space: nowrap;
 }
 
-/* Genspark brand logo (shared by the collapsed entry and the AI panel title) */
+/*  brand logo (shared by the collapsed entry and the AI panel title) */
 .genspark-badge {
   display: block;
   width: 22px;
@@ -5285,7 +5285,7 @@ button {
   color: var(--toolbar-label);
 }
 
-/* The Genspark mark is a solid brand badge, not a line glyph: in the grey
+/* The  mark is a solid brand badge, not a line glyph: in the grey
    glyph ink it read as a disabled control. It keeps full-strength text ink. */
 .ribbon-body .rb-big-icon svg[viewBox='0 0 130 130.025'] {
   color: var(--text);
@@ -5411,7 +5411,7 @@ button {
   stroke-width: 1.45;
 }
 
-/* Genspark's mark is a solid square: at 22px it outweighs the line glyphs
+/* 's mark is a solid square: at 22px it outweighs the line glyphs
    around it. 18px reads at the same weight (row width unchanged). */
 .ribbon-body .rb-big-icon svg[viewBox='0 0 130 130.025'] {
   width: 18px;

@@ -122,7 +122,7 @@
 
   color-scheme: light;
   --ai-composer-shadow: 0 6px 30px rgb(0 0 0 / 8%);
-  /* AI input box (measured off the Genspark composer): the card, its hint
+  /* AI input box (measured off the  composer): the card, its hint
      text, the outline shared by the footer pills, and the idle send plate */
   --ai-composer-bg: #ffffff;
   --ai-composer-placeholder: #757575;

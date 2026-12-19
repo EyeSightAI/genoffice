@@ -5,7 +5,7 @@
  * only; each app imports this next to its other @genoffice/ui sheets, ahead
  * of its own styles.css.
  *
- * Layout and metrics follow the Genspark composer: 12px inside the card, the
+ * Layout and metrics follow the  composer: 12px inside the card, the
  * text two pixels further in, 10px down to a footer row of 36px controls —
  * "+" first, then the model pill, the send button at the far end. */
 
@@ -16,7 +16,7 @@
   font-family: var(--gs-font-sans);
 }
 
-/* one border at rest and with the caret inside, as on the Genspark web composer:
+/* one border at rest and with the caret inside, as on the  web composer:
    the card is in focus most of the time, so a darker focus border read as its normal look */
 .ai-input-box {
   border: 1px solid var(--color-border-default);
@@ -118,7 +118,7 @@
 }
 
 /* Not enough room for the names: a pill keeps its mark and drops its label,
- * as the Genspark composer does in a narrow column - but only when the name
+ * as the  composer does in a narrow column - but only when the name
  * really does not fit. "+" and the send button with their gaps take 88px and
  * a typical model pill 138, so the row needs about 240px (a longer name
  * ellipsizes before that). An app with more pills in the row sets its own,

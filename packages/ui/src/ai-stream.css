@@ -1,7 +1,7 @@
 /* The AI conversation stream, shared by every editor's AI panel: loaded with the
    AiWorkSession component, so each app gets one copy of these rules. */
 
-/* macOS' native smoothing, as the Genspark chat renders: the editors' app-wide grayscale
+/* macOS' native smoothing, as the  chat renders: the editors' app-wide grayscale
    `antialiased` drew the same font, size, weight and color visibly thinner and paler */
 /* the panel root is `.ai-panel` in Docs and Slides, `.copilot` in the other editors */
 .ai-panel,
@@ -16,7 +16,7 @@
 }
 
 /* reply footer: the actions lead, anything else rests at the far end. The action glyphs sit
-   in an 18px box: Genspark's 20px icons stand beside 16px text, and the pane's text is 14px,
+   in an 18px box: 's 20px icons stand beside 16px text, and the pane's text is 14px,
    so the same proportion is 20 x 14/16 */
 .ai-msg-toolbar {
   display: flex;

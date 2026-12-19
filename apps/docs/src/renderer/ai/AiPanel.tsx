@@ -215,7 +215,7 @@ interface ChatEntry {
   error?: string
   streaming?: boolean
   turnLimit?: boolean
-  /** the run failed because Genspark is signed out — render an inline sign-in button */
+  /** the run failed because  is signed out — render an inline sign-in button */
   loginRequired?: boolean
   /** tool executions performed during this assistant turn */
   tools?: ToolActivity[]
@@ -269,7 +269,7 @@ const PASTE_MIME_EXT: Record<string, string> = {
   'image/webp': 'webp',
 }
 
-/** File-type icons for attachment cards (Genspark attachment icon set); exts the
+/** File-type icons for attachment cards ( attachment icon set); exts the
  *  attachment allowlist doesn't accept yet are mapped ahead so they light up when added */
 
 export { aiRevisionAuthor }
@@ -461,7 +461,7 @@ export function AiPanel({
   const [attachments, setAttachments] = useState<AttachmentMeta[]>([])
   const [attachedSkills, setAttachedSkills] = useState<string[]>([])
   const [attachNotice, setAttachNotice] = useState<string | null>(null)
-  /** data-URL previews for image attachments, keyed by path (Genspark composer thumbnails) */
+  /** data-URL previews for image attachments, keyed by path ( composer thumbnails) */
   const [attachmentPreviews, setAttachmentPreviews] = useState<Record<string, string>>({})
   /** image paths with a read already issued — one readAttachmentImage per attach, even while pending */
   const previewRequestedRef = useRef(new Set<string>())
@@ -473,7 +473,7 @@ export function AiPanel({
     void refreshKbFiles()
   }, [])
 
-  // A browser-approved Genspark login landed (from this panel's sign-in button
+  // A browser-approved  login landed (from this panel's sign-in button
   // or any other surface): confirm it where the user is and retire the inline
   // sign-in buttons — nothing else in an editor view changes visibly on login.
   useEffect(
@@ -1028,8 +1028,8 @@ export function AiPanel({
           })
           // Signed-out failures get an inline sign-in button; detected via
           // gsk status rather than matching the localized error text — but only
-          // when Genspark is the provider: a BYOK user's error (e.g. their own
-          // provider's rate limit) must not advertise a Genspark sign-in (genoffice#1948)
+          // when  is the provider: a BYOK user's error (e.g. their own
+          // provider's rate limit) must not advertise a  sign-in (genoffice#1948)
           void window.desktop
             .aiGskStatus()
             .then((status) => {
@@ -2107,7 +2107,7 @@ export function AiPanel({
                 disabled={trackChangesLocked}
                 data-tip={trackChanges ? t('aiTrackOnTitle') : t('aiTrackOffTitle')}
               >
-                {/* 18px: draws about 14 x 15px, the size (and area) of the lined icons in Genspark's pills */}
+                {/* 18px: draws about 14 x 15px, the size (and area) of the lined icons in 's pills */}
                 <IconTrackChangesPill size={18} />
                 <span className="ai-track-label">{t('aiTrackChanges')}</span>
               </button>

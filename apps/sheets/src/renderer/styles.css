@@ -734,7 +734,7 @@ html.genoffice-popover-open .ribbon-tabs {
 }
 
 /* The AI group leads the band in every app: 4px side padding like the
-   docs/slides .ribbon-group, so the Genspark mark sits at the same x. */
+   docs/slides .ribbon-group, so the  mark sits at the same x. */
 .ribbon-group:has(.ai-entry) {
   padding: 2px 4px;
 }
@@ -887,7 +887,7 @@ html.genoffice-popover-open .ribbon-tabs {
 }
 
 .ribbon-tool.large.as-button.ai-entry.active {
-  /* neutral gray, shared with the docs/slides Genspark entries */
+  /* neutral gray, shared with the docs/slides  entries */
   background: var(--ribbon-active);
 }
 
@@ -896,7 +896,7 @@ html.genoffice-popover-open .ribbon-tabs {
   background: transparent;
 }
 
-/* AI Check / AI Analyze: two slim rows beside the tall Genspark entry. */
+/* AI Check / AI Analyze: two slim rows beside the tall  entry. */
 .ai-stack {
   display: grid;
   gap: 2px;
@@ -1120,7 +1120,7 @@ html.genoffice-popover-open .ribbon-tabs {
   .ribbon {
     gap: 1px;
     /* keep the 6px 12px band padding: docs/slides never compact it, and a
-       narrower inset shifts the shared Genspark entry 2px when switching apps */
+       narrower inset shifts the shared  entry 2px when switching apps */
   }
 
   .ribbon-group {
@@ -1240,7 +1240,7 @@ html.genoffice-popover-open .ribbon-tabs {
    ("Conditional / Formatting", "Recently / Used"), so a band of them stays
    narrow enough to keep the small buttons' labels. The label box always
    reserves both lines so one- and two-line buttons keep their icons level;
-   a single long word widens the box rather than spilling. The Genspark
+   a single long word widens the box rather than spilling. The 
    entries keep the one-line metrics they share with Docs and Slides, and
    the compact band keeps its own. */
 .excel-header:not(.ribbon-compact) .ribbon-tool.large:not(.ai-entry) {
@@ -2573,7 +2573,7 @@ button.check-item:hover {
   box-shadow: var(--sheets-shadow-badge);
 }
 
-/* Genspark brand logo (shared by the collapse button and the AI panel title) */
+/*  brand logo (shared by the collapse button and the AI panel title) */
 .genspark-badge {
   display: block;
   width: 22px;
@@ -4243,7 +4243,7 @@ textarea:focus {
   gap: 8px;
 }
 
-/* Genspark DS modal footer buttons: secondary = bg-subtle, primary = black (#232425) */
+/*  DS modal footer buttons: secondary = bg-subtle, primary = black (#232425) */
 .dialog-actions button,
 .select-data-actions button {
   display: inline-flex;
@@ -5366,7 +5366,7 @@ textarea:focus {
 .ai-attachments {
   display: flex;
   gap: 8px;
-  /* single row inside the prompt box, above the textarea (Genspark composer style):
+  /* single row inside the prompt box, above the textarea ( composer style):
      extra images run past the box edge and scroll horizontally.
      scroll (not auto) + zero bottom padding: the always-present 4px scrollbar lane
      doubles as the bottom padding, so overflowing never grows the strip and
@@ -5474,7 +5474,7 @@ textarea:focus {
   background: var(--bg-content);
 }
 
-/* the type icon sits in its own bordered white tile, like the Genspark card */
+/* the type icon sits in its own bordered white tile, like the  card */
 .ai-attachment-card-icon {
   display: flex;
   flex-shrink: 0;
@@ -7983,7 +7983,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
   color: var(--toolbar-label);
 }
 
-/* The Genspark mark is a solid brand badge, not a line glyph: in the grey
+/* The  mark is a solid brand badge, not a line glyph: in the grey
    glyph ink it read as a disabled control. It keeps full-strength text ink. */
 .excel-header .ribbon-tool.ai-entry .tool-icon-row > svg {
   color: var(--text);
@@ -8307,7 +8307,7 @@ body:has(.note-pictures-pane) .threaded-comments-pane {
   line-height: 13px;
 }
 
-/* the Genspark mark is a solid square: at the line glyphs' size it outweighs
+/* the  mark is a solid square: at the line glyphs' size it outweighs
    their ~14px of ink, so it is drawn a size down */
 .excel-header .ribbon-tool.ai-entry .tool-icon-row > svg {
   width: 18px;

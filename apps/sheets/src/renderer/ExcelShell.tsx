@@ -3650,7 +3650,7 @@ function Ribbon({
             <GensparkMark size={26} />
           </span>
           <span>
-            <strong>Genspark AI</strong>
+            <strong>AI 助手</strong>
           </span>
         </button>
         {/* the one-click AI actions as two slim rows beside the entry,

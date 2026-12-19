@@ -23,7 +23,7 @@ const turn = z.object({
   messages: z.tuple([z.object({ role: z.literal('user'), text: z.string().max(32000) })]),
 })
 
-/** Standalone dev has no shell AI handlers. It uses the same Genspark login and default model. */
+/** Standalone dev has no shell AI handlers. It uses the same  login and default model. */
 export function registerStandaloneAi(): void {
   const active = new Map<string, AbortController>()
   const openLogin = (url: string) => {
@@ -66,7 +66,7 @@ export function registerStandaloneAi(): void {
     }
     const apiKey = gskApiKey()
     if (!apiKey) {
-      send({ type: 'error', error: 'Sign in to Genspark first.' })
+      send({ type: 'error', error: 'Sign in to  first.' })
       return
     }
     const controller = new AbortController()

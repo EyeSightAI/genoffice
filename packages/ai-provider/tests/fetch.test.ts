@@ -29,7 +29,7 @@ describe('aiFetch', () => {
     expect(headers.get('authorization')).toBe('Bearer k')
   })
 
-  it('tags gsk-keyed Genspark proxy requests with the app id and nothing else', async () => {
+  it('tags gsk-keyed  proxy requests with the app id and nothing else', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('ok'))
     vi.stubGlobal('fetch', fetchMock)
     vi.stubEnv('GENOFFICE_NATIVE_WAF', '0')

@@ -45,7 +45,7 @@ export function withUserAgent(init: RequestInit): RequestInit {
   return { ...init, headers }
 }
 
-const GSK_APP_HEADER = 'X-Genspark-App'
+const GSK_APP_HEADER = 'X--App'
 let gskAppId = ''
 
 /** The id is supplied by the official build; builds without one send no app header. */

@@ -937,7 +937,7 @@ export function AiPanel({
       <header className="ai-panel-header">
         <span className="ai-panel-title">
           <GensparkMark size={22} />
-          Genspark
+          
         </span>
         <div className="ai-panel-header-actions">
           <AiPanelSideButton
@@ -1383,7 +1383,7 @@ function IconCollapse(): ReactElement {
   )
 }
 
-/** Genspark brand mark, inline for crisp device-resolution rendering */
+/**  brand mark, inline for crisp device-resolution rendering */
 export function GensparkMark({ size = 18 }: { size?: number }): React.JSX.Element {
   return (
     <svg

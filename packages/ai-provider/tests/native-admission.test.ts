@@ -25,7 +25,7 @@ function recorder(reply: (url: string, init: RequestInit) => Response | Promise<
   return { calls, fetcher }
 }
 
-describe('native admission for Genspark provider requests', () => {
+describe('native admission for  provider requests', () => {
   it('GENOFFICE_NATIVE_WAF=0: no issuer call and the init passes through untouched', async () => {
     process.env.GENOFFICE_NATIVE_WAF = '0'
     const { fetcher } = recorder(() => issued(pass()))

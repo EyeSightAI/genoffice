@@ -1260,7 +1260,7 @@ html.markdown-graph-open .ribbon-tabs {
   white-space: nowrap;
 }
 
-/* Genspark brand logo (shared by the collapsed entry and the AI panel title) */
+/*  brand logo (shared by the collapsed entry and the AI panel title) */
 .genspark-badge {
   display: block;
   width: 22px;
@@ -3515,7 +3515,7 @@ div.tiptap-mathematics-render {
   background: var(--toolbar-pressed);
 }
 
-/* The Genspark mark is a solid brand badge, not a line glyph: in the grey
+/* The  mark is a solid brand badge, not a line glyph: in the grey
    glyph ink it read as a disabled control, and at the line glyphs' size it
    outweighs their ~14px of ink. Full-strength text ink, one size down. */
 .ribbon-body .rb-big.ai-entry .rb-big-icon > svg {
@@ -3718,7 +3718,7 @@ div.tiptap-mathematics-render {
   border: 0;
 }
 
-/* the Genspark mark is narrower than the 28px slot of the glyphs beside it;
+/* the  mark is narrower than the 28px slot of the glyphs beside it;
    under a caption that never showed, bare it left a narrower plate */
 .ribbon-body.ribbon-captionless .rb-big.ai-entry .rb-big-icon > svg {
   margin-inline: 5px;
