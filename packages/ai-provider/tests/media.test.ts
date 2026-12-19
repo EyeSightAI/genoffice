@@ -61,10 +61,10 @@ describe('media settings', () => {
     }
   })
 
-  it('defaults every provider to its default models and genspark as the active one', () => {
+  it('defaults every provider to its default models and uto as the active analysis one', () => {
     const media = defaultAiMediaSettings()
     expect(media.imageProvider).toBe('genspark')
-    expect(media.analysisProvider).toBe('genspark')
+    expect(media.analysisProvider).toBe('uto')
     expect(media.videoAnalysisProvider).toBe('genspark')
     for (const meta of AI_MEDIA_PROVIDERS) {
       expect(media.providers[meta.id].imageModel).toBe(meta.defaultImageModel)
@@ -168,7 +168,7 @@ describe('media settings', () => {
     expect(activeMediaProvider(withMedia(custom), 'image')).toBe('genspark')
     custom.providers.custom.baseUrl = 'http://localhost:1234/v1'
     expect(activeMediaProvider(withMedia(custom), 'image')).toBe('custom')
-    expect(activeMediaProvider(withMedia(custom), 'analysis')).toBe('genspark')
+    expect(activeMediaProvider(withMedia(custom), 'analysis')).toBe('uto')
     expect(activeMediaConfig(withMedia(custom), 'image')?.provider).toBe('custom')
     // MiniMax-M3 supports both image and video analysis
     const mm = defaultAiMediaSettings()
@@ -202,7 +202,8 @@ describe('media settings', () => {
     expect(imageGenerationAvailable(genspark, true)).toBe(true)
     expect(imageGenerationAvailable(genspark, false)).toBe(false)
     expect(imageGenerationAvailable({ ...genspark, gskToolsEnabled: false }, true)).toBe(false)
-    expect(mediaAnalysisAvailable({ ...genspark, gskToolsEnabled: false }, true)).toBe(false)
+    // media analysis defaults to the uto cloud (deepseek-flash), so the gsk toggle does not gate it
+    expect(mediaAnalysisAvailable({ ...genspark, gskToolsEnabled: false }, true)).toBe(true)
 
     const byok = openaiSettings()
     expect(imageGenerationAvailable(byok, false)).toBe(true)

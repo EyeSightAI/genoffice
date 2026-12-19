@@ -114,6 +114,7 @@ export {
 } from './thinking-effort'
 export { chatForProvider } from './chat'
 export { setAiUserAgent, setGskAppId, setRescueFetch } from './fetch'
+export { getUtoCloudIdentity, setUtoCloudIdentity } from './uto-cloud'
 export { isAiNetworkError } from './network-error'
 export { isAiOverloadedError } from './overload-error'
 export { isAiRegionBlockedError } from './region-error'

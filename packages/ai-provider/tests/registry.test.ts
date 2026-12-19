@@ -392,10 +392,10 @@ describe('provider registry', () => {
     ).toBe('https://mirror/v1')
   })
 
-  it('only genspark authenticates through the gsk login', () => {
+  it('genspark and uto authenticate through the gsk login', () => {
     for (const [id, adapter] of Object.entries(AI_PROVIDER_ADAPTERS)) {
       expect(adapter.capabilities.auth).toBe(
-        id === 'genspark' ? 'gsk-login' : id === 'codex' ? 'codex-chatgpt' : 'api-key',
+        id === 'genspark' || id === 'uto' ? 'gsk-login' : id === 'codex' ? 'codex-chatgpt' : 'api-key',
       )
     }
   })

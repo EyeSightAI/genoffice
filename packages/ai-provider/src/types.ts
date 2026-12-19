@@ -32,6 +32,7 @@ export type AiProviderId =
   | 'opencode-go'
   | 'commandcode'
   | 'custom'
+  | 'uto'
 
 /**  account status (gsk login state; the sole auth source for AI features) */
 export interface GenSparkAccountStatus {
@@ -190,6 +191,7 @@ export type AiMediaProviderId =
   | 'qwen'
   | 'minimax'
   | 'deepseek'
+  | 'uto'
   | 'stability'
   | 'bfl'
   | 'microsoft'

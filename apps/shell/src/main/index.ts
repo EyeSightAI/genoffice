@@ -156,7 +156,7 @@ import {
 } from './analytics'
 import type { Analytics, AnalyticsKeys } from './analytics'
 import { resolveGskAppId } from './gsk-app-id'
-import { setGskAppId } from '@genoffice/ai-provider'
+import { setGskAppId, setUtoCloudIdentity } from '@genoffice/ai-provider'
 import {
   LAST_RUN_VERSION_KEY,
   STAR_PROMPT_KEY,
@@ -169,23 +169,16 @@ import {
   withResolved,
   withShown,
 } from './star-prompt'
-import {
-  clearCloudProjectsStore,
-  cloudProjectExternalUrl,
-  readCloudProjectsStore,
-  syncCloudProjects,
-} from './cloud-projects'
 import { handleDroppedFiles, unsupportedDropMessage } from './dropped-files'
 import { collectLaunchPaths } from './launch-paths'
 import {
-  genofficeLogout,
-  gskLoginInfo,
   loadGenofficeAuth,
   setGenofficeLoginSuccessListener,
   setGskProxyUrl,
-  startGenofficeLogin,
   watchGskApiKey,
 } from '@genoffice/ai-search'
+import { clearWxLogin, fetchAccountToken, fetchMember, readWxLogin, writeWxLogin } from './wx-login'
+import { startLoginCallback, stopLoginCallback } from './login-callback'
 
 import {
   buildDocsMenu,
@@ -902,11 +895,11 @@ function initAnalytics(): void {
 // The GenTeam community page opened from the onboarding's second slide.
 // Stable short link served by the genoffice.ai site; it 302s to the tokened
 // invite link, which stays out of this repo and rotates server-side.
-const GENTEAM_URL = 'https://genoffice.ai/join'
+const GENTEAM_URL = 'https://example.com/join'
 
 //  credit-usage page opened from the account menu's credits row.
 // Kept main-side so the renderer never supplies the URL.
-const CREDIT_USAGE_URL = 'https://www.genspark.ai/credit-usage'
+const CREDIT_USAGE_URL = 'https://example.com/credit-usage'
 
 // ---- "star us on GitHub" prompt (see star-prompt.ts for the rules) ----
 
@@ -943,7 +936,7 @@ let cachedGithubStars: number | null = null
 async function fetchGithubStars(): Promise<number | null> {
   if (cachedGithubStars !== null) return cachedGithubStars
   try {
-    const response = await fetch('https://api.github.com/repos/genspark-ai/genoffice', {
+    const response = await fetch('https://api.github.com/repos/EyeSightAI/genoffice', {
       headers: { Accept: 'application/vnd.github+json' },
       signal: AbortSignal.timeout(5000),
     })
@@ -5520,53 +5513,106 @@ function statEntries(paths: string[]): Promise<RecentEntry[]> {
 }
 
 function registerHomeIpc(): void {
-  // signed-in means UToOffice's own device-code login; the shared gsk CLI key
-  // is only a silent fallback, deliberately not shown here to nudge users onto our key
+  // cloud AI proxy authenticates by cached openid; register the resolver once
+  setUtoCloudIdentity({
+    openid: () => readWxLogin(app.getPath('userData'))?.openid ?? null,
+    product: () => 'office',
+  })
   ipcMain.handle(HOME_CHANNELS.accountStatus, async () => {
-    if (!loadGenofficeAuth()) return { loggedIn: false }
-    await proxyBootstrap
-    const info = await gskLoginInfo()
-    if (info) return { loggedIn: true, email: info.email, creditBalance: info.creditBalance }
-    // login-info answering 401 drops an expired key: report signed-out right away
-    return { loggedIn: !!loadGenofficeAuth() }
+    const state = readWxLogin(app.getPath('userData'))
+    if (!state) {
+      return {
+        loggedIn: false,
+        isMember: false,
+        planName: '体验版',
+        quotaTokens: 0,
+        usedTokens: 0,
+        remainingTokens: 0,
+      }
+    }
+    // server fallback: refresh membership status (plan + quota)
+    const member = await fetchMember(state.openid)
+    if (
+      member.isMember !== state.isMember ||
+      member.planName !== state.planName ||
+      member.remainingTokens !== state.remainingTokens
+    ) {
+      writeWxLogin(app.getPath('userData'), {
+        openid: member.openid,
+        expireTime: member.expireTime,
+        isMember: member.isMember,
+        planName: member.planName,
+        quotaTokens: member.quotaTokens,
+        usedTokens: member.usedTokens,
+        remainingTokens: member.remainingTokens,
+      })
+    }
+    return {
+      loggedIn: true,
+      openid: state.openid,
+      expireTime: member.expireTime,
+      isMember: member.isMember,
+      planName: member.planName,
+      quotaTokens: member.quotaTokens,
+      usedTokens: member.usedTokens,
+      remainingTokens: member.remainingTokens,
+    }
   })
 
-  // login progress is streamed to the requesting renderer; the auth URL is
-  // kept main-side so the "open manually" rescue never opens a renderer-supplied URL
-  let pendingLoginUrl = ''
+  // Web-scan login: open the account page in the browser; a local loopback
+  // server receives the openid callback and persists the login state.
   ipcMain.handle(HOME_CHANNELS.accountLogin, async (event) => {
     analytics.track('login_click')
     const sender = event.sender
-    pendingLoginUrl = ''
-    await proxyBootstrap
     const send = (payload: AccountLoginEvent) => {
       if (!sender.isDestroyed()) sender.send(HOME_CHANNELS.accountLoginEvent, payload)
     }
-    // open the browser on the first url event only; later events refresh the rescue URL
-    let opened = false
-    const launched = startGenofficeLogin((progress) => {
-      if (progress.url) {
-        pendingLoginUrl = progress.url
-        if (!opened) {
-          opened = true
-          void shell.openExternal(progress.url)
-        }
-      }
-      if (progress.phase === 'success') analytics.track('login_success')
-      send(progress)
-    })
-    if (launched) send({ phase: 'launched' })
-    return launched
+    // 1. start the local callback server
+    let cbPort = 0
+    try {
+      cbPort = await startLoginCallback((openid) => {
+        void (async () => {
+          const member = await fetchMember(openid)
+          writeWxLogin(app.getPath('userData'), {
+            openid,
+            expireTime: member.expireTime,
+            isMember: member.isMember,
+            planName: member.planName,
+            quotaTokens: member.quotaTokens,
+            usedTokens: member.usedTokens,
+            remainingTokens: member.remainingTokens,
+          })
+          analytics.track('login_success')
+          send({ phase: 'success' })
+        })()
+      })
+    } catch {
+      send({ phase: 'error', error: 'network' })
+      return false
+    }
+    // 2. open the web login page (browser scan)
+    send({ phase: 'launched' })
+    const url = `https://uto-office.cn/account?login=1&cbport=${cbPort}`
+    await shell.openExternal(url)
+    return true
   })
 
   ipcMain.handle(HOME_CHANNELS.accountLoginOpenUrl, () => {
-    if (pendingLoginUrl) void shell.openExternal(pendingLoginUrl)
+    // web-scan login has no stored QR code; the login button relaunches the flow
   })
 
   ipcMain.handle(HOME_CHANNELS.accountLogout, async () => {
-    await genofficeLogout()
-    // the cloud projects cache belongs to the account that just signed out
-    clearCloudProjectsStore(cloudProjectsStorePath())
+    clearWxLogin(app.getPath('userData'))
+    stopLoginCallback()
+  })
+
+  ipcMain.handle(HOME_CHANNELS.accountOpenCenter, async () => {
+    const state = readWxLogin(app.getPath('userData'))
+    if (!state) return false
+    const token = await fetchAccountToken(state.openid)
+    if (!token) return false
+    await shell.openExternal(`https://uto-office.cn/account?token=${encodeURIComponent(token)}`)
+    return true
   })
 
   ipcMain.handle(HOME_CHANNELS.getAppVersion, (): string => app.getVersion())
@@ -6524,19 +6570,6 @@ function registerHomeIpc(): void {
     starPromptSessionGrant = null
     // 'later' needs no write: the display was already counted by the query
     if (action === 'starred') writeStarPrompt(withResolved(readStarPrompt()))
-  })
-
-  const cloudProjectsStorePath = () => join(app.getPath('userData'), 'cloud-projects.json')
-
-  ipcMain.handle(HOME_CHANNELS.cloudProjectsCached, () =>
-    readCloudProjectsStore(cloudProjectsStorePath()),
-  )
-
-  ipcMain.handle(HOME_CHANNELS.cloudProjects, () => syncCloudProjects(cloudProjectsStorePath()))
-
-  ipcMain.handle(HOME_CHANNELS.openCloudProject, (_event, projectUrl: unknown) => {
-    const url = cloudProjectExternalUrl(projectUrl)
-    if (url) void shell.openExternal(url)
   })
 }
 

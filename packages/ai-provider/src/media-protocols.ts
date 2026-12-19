@@ -10,6 +10,7 @@
  */
 
 import { aiFetch } from './fetch'
+import { getUtoCloudIdentity } from './uto-cloud'
 import { endpointUrl } from './protocols/shared'
 import { httpBodyDetail } from './http-error'
 import { openAiContentText, readCappedResponseText } from './protocols/shared'
@@ -529,12 +530,22 @@ async function analyzeMediaOpenAi(
       )
     }
   }
-  const resp = await aiFetch(endpointUrl(openAiBase(provider, config), '/chat/completions'), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...bearer(config) },
-    body: JSON.stringify({ model, messages: [{ role: 'user', content: parts }] }),
-    signal,
-  })
+  const isUto = provider === 'uto'
+  const identity = isUto ? getUtoCloudIdentity() : null
+  if (identity && !identity.openid) throw new Error('请先登录后使用 AI 功能')
+  const resp = await aiFetch(
+    endpointUrl(openAiBase(provider, config), isUto ? 'ai/chat' : '/chat/completions'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(isUto ? {} : bearer(config)) },
+      body: JSON.stringify({
+        model,
+        ...(identity ? identity : {}),
+        messages: [{ role: 'user', content: parts }],
+      }),
+      signal,
+    },
+  )
   if (!resp.ok) return failFrom('Media analysis failed:', resp)
   const json = await readJson('Media analysis failed:', resp)
   const choice = asRecord((json.choices as unknown[] | undefined)?.[0])
@@ -1047,6 +1058,10 @@ export async function testMediaProvider(
   try {
     const meta = metaOf(provider)
     requireBaseUrl(meta, config)
+    // uto runs on the UTO cloud login (openid + product): nothing to probe with
+    // a key, and the cloud has no /models listing; connectivity is validated by
+    // the chat path's login guard instead
+    if (provider === 'uto') return { ok: true }
     const guard = withTimeout(signal, TEST_TIMEOUT_MS)
     // provider-aware credential probes: BFL authenticates with x-key and has
     // no model listing (the credits endpoint answers 403 without a valid

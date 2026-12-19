@@ -5,12 +5,12 @@ import {
   AiModelPicker,
   AiPanelSideButton,
   AiTypingIndicator,
-  AI,
-  AI,
-  AI,
-  AI,
-  AI,
-  AI,
+  GensparkChat,
+  GensparkComposer,
+  GensparkEmptyState,
+  GensparkLoginButton,
+  GensparkPanel,
+  GensparkRetryIcon,
   IconSidebarCollapse,
   IconNewChat,
   useAiPanelPrefs,
@@ -270,7 +270,7 @@ export function AiPanel({
   }
 
   return (
-    <AI
+    <GensparkPanel
       className="whiteboard-ai"
       data-side={side}
       hidden={!open}
@@ -302,9 +302,9 @@ export function AiPanel({
         </>
       }
     >
-      <AI ref={scroll}>
+      <GensparkChat ref={scroll}>
         {history.length === 0 && !busy && !failed && (
-          <AI
+          <GensparkEmptyState
             title={t('aiEmptyTitle')}
             body={
               <>
@@ -419,9 +419,9 @@ export function AiPanel({
                 {failed.error}
               </div>
               {failed.needsLogin && (
-                <AI disabled={waitingForLogin} onClick={() => void login()}>
+                <GensparkLoginButton disabled={waitingForLogin} onClick={() => void login()}>
                   {waitingForLogin ? t('aiWaitingSignIn') : t('aiSignIn')}
-                </AI>
+                </GensparkLoginButton>
               )}
               <div className="ai-msg-toolbar">
                 <button
@@ -431,7 +431,7 @@ export function AiPanel({
                   title={t('aiRetry')}
                   aria-label={t('aiRetry')}
                 >
-                  <AI />
+                  <GensparkRetryIcon />
                 </button>
               </div>
             </div>
@@ -442,9 +442,9 @@ export function AiPanel({
             {error}
           </div>
         )}
-      </AI>
+      </GensparkChat>
       <div className="ai-composer">
-        <AI
+        <GensparkComposer
           value={draft}
           busy={busy}
           textareaRef={input}
@@ -496,6 +496,6 @@ export function AiPanel({
           }
         />
       </div>
-    </AI>
+    </GensparkPanel>
   )
 }

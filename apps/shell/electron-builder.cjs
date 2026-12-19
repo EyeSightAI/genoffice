@@ -612,7 +612,7 @@ const FILE_ASSOCIATIONS = [
 
 const config = {
   appId: 'com.genoffice.app',
-  productName: 'GenOffice',
+  productName: 'UToOffice',
   // Resolved from the installed electron package so dependency bumps can
   // never leave a stale hard-coded pin behind (packaging would silently ship
   // the old runtime).
@@ -781,6 +781,9 @@ const config = {
         arch: [winArch],
       },
     ],
+    // Fixed artifact name so the server/OSS sync scripts can locate the
+    // installer without a versioned/spaced default (e.g. "UToOffice Setup 0.14.0.exe").
+    artifactName: 'UToOffice-Setup.exe',
     fileAssociations: FILE_ASSOCIATIONS.filter((a) => !WIN_OPEN_WITH_ONLY_EXTS.has(a.ext)),
     extraResources: [
       {
@@ -824,8 +827,8 @@ const config = {
     // so apt sees the new packages as the same lineage. Homepage comes from
     // package.json "homepage"; the Package field is pinned in the deb block
     // below (packageName is a per-target option, rejected here by the schema).
-    maintainer: 'Mainfunc, Inc. <team@genspark.ai>',
-    vendor: 'Mainfunc, Inc. <team@genspark.ai>',
+    maintainer: 'UToOffice <support@uto-office.cn>',
+    vendor: 'UToOffice <support@uto-office.cn>',
     category: 'Office',
     // Icon SET directory, not the single 1024px png: electron-builder does
     // not resize a lone png, so deb/rpm would install only
@@ -869,8 +872,8 @@ const config = {
   appImage: {
     desktop: {
       entry: {
-        'X-AppImage-Homepage': 'https://github.com/genspark-ai/genoffice',
-        'X-AppImage-UpdateURL': 'https://github.com/genspark-ai/genoffice',
+        'X-AppImage-Homepage': 'https://github.com/EyeSightAI/genoffice',
+        'X-AppImage-UpdateURL': 'https://github.com/EyeSightAI/genoffice',
       },
     },
   },
@@ -918,8 +921,9 @@ const config = {
     fpm: ['--rpm-rpmbuild-define=_build_id_links none'],
   },
   nsis: {
-    oneClick: false,
-    allowToChangeInstallationDirectory: true,
+    // one-click installer: the assisted (wizard) installer does not support
+    // silent auto-update (electron-builder #6312/#2179), so force one-click.
+    oneClick: true,
   },
   beforePack: async (context) => {
     ensurePlatformHelpers()

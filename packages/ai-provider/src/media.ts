@@ -37,6 +37,20 @@ export const AI_MEDIA_PROVIDERS: AiMediaProviderMeta[] = [
     videoAnalysis: true,
   },
   {
+    id: 'uto',
+    label: 'UTO 云 AI · DeepSeek Flash',
+    description:
+      'Image analysis through your UTO cloud sign-in (DeepSeek Flash); no image generation or video',
+    keyPlaceholder: '',
+    defaultBaseUrl: 'https://uto-office.cn/api',
+    analysisProtocol: 'openai-chat',
+    analysisModels: ['deepseek-flash'],
+    defaultAnalysisModel: 'deepseek-flash',
+    imageModels: [],
+    defaultImageModel: '',
+    videoAnalysis: false,
+  },
+  {
     id: 'openai',
     label: 'OpenAI',
     description: 'GPT Image for generation and editing; GPT chat models for image analysis',
@@ -315,7 +329,7 @@ export function defaultAiMediaSettings(): AiMediaSettings {
   }
   return {
     imageProvider: 'genspark',
-    analysisProvider: 'genspark',
+    analysisProvider: 'uto',
     videoAnalysisProvider: 'genspark',
     providers,
   }
@@ -400,6 +414,8 @@ export function activeMediaProvider(
         ? media.videoAnalysisProvider
         : media.analysisProvider
   if (!id || id === 'genspark') return 'genspark'
+  // uto runs on the UTO cloud login (openid + product), no API key needed
+  if (id === 'uto') return 'uto'
   const meta = getMediaProviderMeta(id)
   if (!meta || !providerHasCapability(meta, capability)) return 'genspark'
   if (!mediaConfigUsable(meta, media.providers?.[id])) return 'genspark'

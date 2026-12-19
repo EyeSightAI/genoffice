@@ -61,7 +61,7 @@ import type {
 import { ProviderLogo } from './provider-logos'
 import { IntegrationsPane, skillUpdateDue } from './IntegrationsPane'
 import { FoundSkills } from './FoundSkills'
-import { CountUp, useSlidingIndicator } from './settings-fx'
+import { useSlidingIndicator } from './settings-fx'
 import {
   MEASUREMENT_UNITS,
   isMeasurementUnit,
@@ -76,7 +76,6 @@ const UNIT_LABEL_KEYS = {
   pt: 'setUnitPt',
   pi: 'setUnitPi',
 } as const satisfies Record<MeasurementUnit, string>
-import { PersonIcon } from './PersonIcon'
 import './settings.css'
 import './settings-skin.css'
 import './settings-fx.css'
@@ -139,14 +138,6 @@ const CHANNEL_OPTIONS = [
   { value: 'stable', labelKey: 'channelStable' },
   { value: 'beta', labelKey: 'channelBeta' },
 ] as const satisfies readonly { value: 'stable' | 'beta'; labelKey: StringKey }[]
-
-/** GitHub-style abbreviated stargazer count (2591 → "2.6k") — the number is
- * social proof, not a metric; the cached/exact value would only look stale */
-function formatStars(n: number): string {
-  if (n < 1000) return String(n)
-  const k = n / 1000
-  return `${k >= 100 ? Math.round(k) : (Math.round(k * 10) / 10).toString().replace(/\.0$/, '')}k`
-}
 
 /** px stepper for the custom AI panel text size; in-range values apply live,
  * out-of-range or partial input is clamped on blur */
@@ -351,7 +342,7 @@ function foldModels(providerId: string, models: string[], defaultModel = '') {
 }
 
 /** AI model pane: provider / model / key / base URL, saved to userData/ai-settings.json */
-function AiModelPane({ t }: { t: TFunc }) {
+function AiModelPane({ t, isMember }: { t: TFunc; isMember: boolean }) {
   const [catalog, setCatalog] = useState<AiCatalogEntry[]>(
     () => window.aiOffice.getAiProviders?.() ?? [],
   )
@@ -522,6 +513,7 @@ function AiModelPane({ t }: { t: TFunc }) {
   }
   const isGenspark = provider === 'genspark'
   const isCodex = provider === 'codex'
+  const isUto = provider === 'uto'
 
   const touch = () => {
     setDirty(true)
@@ -622,6 +614,11 @@ function AiModelPane({ t }: { t: TFunc }) {
     touch()
   }
   const selectProvider = (id: AiSettings['provider']) => {
+    // BYOK (self-provided model) is a members-only feature; free tier stays on the cloud "uto" provider
+    if (id !== 'uto' && !isMember) {
+      window.alert('自配模型（BYOK）是会员专属功能，请先开通会员')
+      return
+    }
     // cloud tools cannot be off with genspark (chat runs through gsk anyway)
     setSettings({
       ...settings,
@@ -860,7 +857,7 @@ function AiModelPane({ t }: { t: TFunc }) {
             }}
           />
         </div>
-      ) : !isGenspark ? (
+      ) : !isGenspark && !isUto ? (
         <>
           <div className="set-field">
             <div className="set-field-text">
@@ -1108,6 +1105,10 @@ function AiModelPane({ t }: { t: TFunc }) {
             </>
           )}
         </>
+      ) : isUto ? (
+        <div className="set-field-desc set-ai-note">
+          云端 AI 已自动配置（DeepSeek Flash），无需 API Key，用量按会员积分计费。
+        </div>
       ) : null}
       <div className="set-field">
         <div className="set-field-text">
@@ -1602,7 +1603,7 @@ function AiMediaPane({
         <div className="set-field-desc set-ai-note">
           {id === 'genspark' ? t('setAiMediaGensparkHint') : meta.description}
         </div>
-        {id !== 'genspark' && (
+        {id !== 'genspark' && id !== 'uto' && (
           <>
             {modelRow(
               `set-ai-${cap}-model`,
@@ -1818,13 +1819,6 @@ export interface SettingsModalProps {
   loggingOut: boolean
   /** browser sign-in in progress (spinner shows on the account entry) */
   loginWaiting: boolean
-  /** device auth URL while waiting — rescue actions when the browser did not auto-open */
-  loginUrl: string | null
-  urlCopied: boolean
-  /** why the last sign-in did not finish (timeout, network…), shown on the account page */
-  loginErrorText?: string | null
-  onOpenLoginUrl: () => void
-  onCopyLoginUrl: () => void
   onClose: () => void
   /** the decision-model search settings were saved; the home search re-judges or drops its current order */
   onFileSearchChange?: () => void
@@ -1842,11 +1836,6 @@ export function SettingsModal({
   status,
   loggingOut,
   loginWaiting,
-  loginUrl,
-  urlCopied,
-  loginErrorText = null,
-  onOpenLoginUrl,
-  onCopyLoginUrl,
   onClose,
   onFileSearchChange,
   onLogin,
@@ -1886,7 +1875,6 @@ export function SettingsModal({
   const [pdfDefaultZoom, setPdfDefaultZoom] = useState<PdfDefaultZoom>('width')
   const [channel, setChannel] = useState<'stable' | 'beta'>('stable')
   const [appVersion, setAppVersion] = useState('')
-  const [githubStars, setGithubStars] = useState<number | null>(null)
   const [updateState, setUpdateState] = useState<UpdateUiState | null>(null)
 
   useEffect(() => {
@@ -1963,9 +1951,6 @@ export function SettingsModal({
         if (alive) setUpdateState(s)
       })
       .catch(() => undefined)
-    void window.aiOffice.githubStars?.().then((n) => {
-      if (alive && n !== null) setGithubStars(n)
-    })
     return () => {
       alive = false
     }
@@ -2064,7 +2049,15 @@ export function SettingsModal({
   })()
 
   const loggedIn = status?.loggedIn ?? false
-  const email = status?.email ?? ''
+  const isMember = status?.isMember ?? false
+  const planName = status?.planName ?? '体验版'
+  const quotaTokens = status?.quotaTokens ?? 0
+  const remainingTokens = status?.remainingTokens ?? 0
+
+  // open the account-center page (recharge / manage subscription in the browser)
+  const openAccountCenter = async () => {
+    await window.aiOffice.accountOpenCenter?.()
+  }
 
   return (
     <div
@@ -2107,27 +2100,6 @@ export function SettingsModal({
                 )}
               </button>
             ))}
-            <button type="button" className="set-nav-account" onClick={() => setSection('account')}>
-              <span className="set-nav-avatar" aria-hidden="true">
-                {loggedIn ? (
-                  (authorName.value || authorName.fallback || email || '?')
-                    .slice(0, 1)
-                    .toUpperCase()
-                ) : (
-                  <PersonIcon className="set-nav-avatar-person" />
-                )}
-              </span>
-              <span className="set-nav-account-text">
-                <span className="set-nav-account-name">
-                  {loggedIn
-                    ? authorName.value || authorName.fallback || t('setSecAccount')
-                    : loginWaiting
-                      ? t('waitingShort')
-                      : t('login')}
-                </span>
-                {loggedIn && <span className="set-nav-account-email">{email}</span>}
-              </span>
-            </button>
           </nav>
           <div
             className={'set-pane' + (section === 'aiModel' ? ' set-pane-ai-model' : '')}
@@ -2137,82 +2109,38 @@ export function SettingsModal({
             {section === 'account' && (
               <>
                 <h3 className="set-pane-title">{t('setSecAccount')}</h3>
-                {/* one row per sign-in state: a status line left, its actions right.
-                    The email / credits fields only appear once there is an account. */}
                 {loggedIn ? (
-                  <Field
-                    label={t('setEmail')}
-                    value={email}
-                    action={
+                  <>
+                    <Field label="套餐" value={planName} />
+                    <Field
+                      label="本月余量"
+                      value={`${Math.floor(remainingTokens / 1000)} / ${Math.floor(
+                        quotaTokens / 1000,
+                      )} 积分`}
+                    />
+                  </>
+                ) : (
+                  <Field label={t('setMemberExpire')} value={t('setNotLoggedIn')} />
+                )}
+                <div className="set-pane-footer">
+                  {loggedIn ? (
+                    <>
+                      <button className="set-btn primary" onClick={openAccountCenter}>
+                        打开账户中心
+                      </button>
                       <button className="set-btn danger" disabled={loggingOut} onClick={onLogout}>
                         {loggingOut ? t('loggingOut') : t('logout')}
                       </button>
-                    }
-                  />
-                ) : (
-                  <div className="set-field set-acct-state">
-                    <div
-                      className={`set-acct-lead${!loginWaiting && loginErrorText ? ' err' : ''}`}
-                      role="status"
-                    >
-                      {loginWaiting ? (
-                        <>
-                          <span className="set-ai-spin" aria-hidden="true" />
-                          {t('accountWaitingLead')}
-                        </>
-                      ) : (
-                        (loginErrorText ?? t('accountSignInLead'))
-                      )}
-                    </div>
-                    <div className="set-acct-actions">
-                      {loginWaiting ? (
-                        <>
-                          {loginUrl && (
-                            <button className="set-btn" onClick={onCopyLoginUrl}>
-                              {urlCopied ? t('loginCopied') : t('loginCopyUrl')}
-                            </button>
-                          )}
-                          {/* the page's URL is known: open it again; not yet: relaunch the
-                              sign-in — and say so, since that closes Settings and restarts it */}
-                          <button className="set-btn" onClick={loginUrl ? onOpenLoginUrl : onLogin}>
-                            {loginUrl ? t('loginReopenPage') : t('loginRetry')}
-                          </button>
-                        </>
-                      ) : (
-                        <button className="set-btn primary" onClick={onLogin}>
-                          {loginErrorText ? t('loginRetry') : t('login')}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                )}
-                {loggedIn && (
-                  <Field
-                    label={t('credits')}
-                    value={
-                      status?.creditBalance === undefined ? (
-                        '—'
-                      ) : (
-                        <CountUp
-                          value={status.creditBalance}
-                          format={(n) => Math.floor(n).toLocaleString('en-US')}
-                        />
-                      )
-                    }
-                    action={
-                      <button
-                        className="set-btn"
-                        data-tip={t('creditsTip')}
-                        onClick={() => void window.aiOffice.openCreditUsage?.()}
-                      >
-                        {t('setViewUsage')}
-                      </button>
-                    }
-                  />
-                )}
+                    </>
+                  ) : (
+                    <button className="set-btn primary" onClick={onLogin}>
+                      {loginWaiting ? t('waitingShort') : t('login')}
+                    </button>
+                  )}
+                </div>
               </>
             )}
-            {section === 'aiModel' && <AiModelPane t={t} />}
+            {section === 'aiModel' && <AiModelPane t={t} isMember={isMember} />}
             {section === 'aiMedia' && (
               <AiMediaPane
                 t={t}
@@ -2733,22 +2661,6 @@ export function SettingsModal({
                     }}
                   />
                 </div>
-                <Field
-                  label={t('setGithub')}
-                  value={
-                    githubStars === null
-                      ? 'github.com/genspark-ai/genoffice'
-                      : `github.com/genspark-ai/genoffice · ★ ${formatStars(githubStars)}`
-                  }
-                  action={
-                    <button
-                      className="set-btn"
-                      onClick={() => void window.aiOffice.openGitHubRepo?.()}
-                    >
-                      {t('starOnGitHub')}
-                    </button>
-                  }
-                />
               </>
             )}
           </div>
