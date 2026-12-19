@@ -217,7 +217,7 @@ async function withSidecar<T>(fn: (client: XlsxSidecarClient) => Promise<T>): Pr
   const binary = xlsxSidecarPath()
   if (!binary) {
     throw new CliError(EXIT.conversion, 'xlsx engine (xlsx-sidecar) not found', {
-      hint: 'set XLSX_SIDECAR_PATH or run a packaged GenOffice',
+      hint: 'set XLSX_SIDECAR_PATH or run a packaged UToOffice',
     })
   }
   const client = new XlsxSidecarClient(binary)
@@ -1603,7 +1603,7 @@ export async function recalcWorkbook(path: string, outputPath: string): Promise<
   const source = await readFile(path)
   if (!xlsxSidecarPath()) {
     throw new CliError(EXIT.app, 'the xlsx formula engine was not found', {
-      hint: 'install GenOffice, or set XLSX_SIDECAR_PATH to the xlsx-sidecar executable',
+      hint: 'install UToOffice, or set XLSX_SIDECAR_PATH to the xlsx-sidecar executable',
     })
   }
   const r = await withSidecar(

@@ -84,7 +84,7 @@ describe('genoffice docs compare', () => {
     ).toContain('red fox jumps.')
     const revisions = read.json().detail.revisions as { author: string }[]
     expect(revisions.length).toBeGreaterThan(0)
-    expect(revisions.every((r) => r.author === 'GenOffice')).toBe(true)
+    expect(revisions.every((r) => r.author === 'UToOffice')).toBe(true)
   })
 
   it.each([

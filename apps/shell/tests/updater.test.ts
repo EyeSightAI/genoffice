@@ -556,10 +556,10 @@ describe('quiet background updates (genoffice#2389)', () => {
 
 describe('manual download fallback', () => {
   const macFiles = [
-    { url: 'GenOffice-0.2.0-arm64.zip' },
-    { url: 'GenOffice-0.2.0.zip' },
-    { url: 'GenOffice-0.2.0-arm64.dmg' },
-    { url: 'GenOffice-0.2.0.dmg' },
+    { url: 'UToOffice-0.2.0-arm64.zip' },
+    { url: 'UToOffice-0.2.0.zip' },
+    { url: 'UToOffice-0.2.0-arm64.dmg' },
+    { url: 'UToOffice-0.2.0.dmg' },
   ]
 
   function setArch(arch: string): () => void {
@@ -591,7 +591,7 @@ describe('manual download fallback', () => {
       const actions = await failTwiceIntoManual(macFiles)
       actions.onOpenDownload()
       expect(openExternal).toHaveBeenCalledWith(
-        'https://cdn.example.com/mac/GenOffice-0.2.0-arm64.dmg',
+        'https://cdn.example.com/mac/UToOffice-0.2.0-arm64.dmg',
       )
     } finally {
       restoreArch()
@@ -605,7 +605,7 @@ describe('manual download fallback', () => {
     try {
       const actions = await failTwiceIntoManual(macFiles)
       actions.onOpenDownload()
-      expect(openExternal).toHaveBeenCalledWith('https://cdn.example.com/mac/GenOffice-0.2.0.dmg')
+      expect(openExternal).toHaveBeenCalledWith('https://cdn.example.com/mac/UToOffice-0.2.0.dmg')
     } finally {
       restoreArch()
     }
@@ -673,13 +673,13 @@ describe('manual download fallback', () => {
     const restoreArch = setArch('arm64')
     try {
       const actions = await failTwiceIntoManual([
-        { url: 'https://attacker.example/GenOffice-0.2.0-arm64.zip' },
-        { url: 'https://attacker.example/GenOffice-0.2.0-arm64.dmg' },
-        { url: 'https://attacker.example/GenOffice-0.2.0.dmg' },
+        { url: 'https://attacker.example/UToOffice-0.2.0-arm64.zip' },
+        { url: 'https://attacker.example/UToOffice-0.2.0-arm64.dmg' },
+        { url: 'https://attacker.example/UToOffice-0.2.0.dmg' },
       ])
       actions.onOpenDownload()
       expect(openExternal).toHaveBeenCalledWith(
-        'https://cdn.example.com/mac/GenOffice-0.2.0-arm64.dmg',
+        'https://cdn.example.com/mac/UToOffice-0.2.0-arm64.dmg',
       )
     } finally {
       restoreArch()
@@ -699,7 +699,7 @@ describe('manual download fallback', () => {
   it('falls back to the generic download page when the feed base cannot be read', async () => {
     // readFileSyncMock throws by default (no app-update.yml)
     const actions = await failTwiceIntoManual([
-      { url: 'https://attacker.example/GenOffice-0.2.0-arm64.dmg' },
+      { url: 'https://attacker.example/UToOffice-0.2.0-arm64.dmg' },
     ])
     actions.onOpenDownload()
     expect(openExternal).toHaveBeenCalledWith(
@@ -1018,7 +1018,7 @@ describe('linux deb self-update (genoffice#2325)', () => {
   it('still installs on quit for an AppImage run', async () => {
     platformSpy?.restore()
     setPlatform('linux')
-    process.env.APPIMAGE = '/opt/GenOffice.AppImage'
+    process.env.APPIMAGE = '/opt/UToOffice.AppImage'
     mockLinuxFiles('deb', 'url: https://cdn.example.com/linux\n')
     const { initAutoUpdater } = await loadUpdater()
     initAutoUpdater(() => null)
@@ -1109,7 +1109,7 @@ describe('linux deb self-update (genoffice#2325)', () => {
 
     updaterState.listeners.get('update-available')!({
       version: '0.2.0',
-      files: [{ url: 'GenOffice-0.2.0.AppImage' }, { url: 'genoffice_0.2.0_amd64.deb' }],
+      files: [{ url: 'UToOffice-0.2.0.AppImage' }, { url: 'genoffice_0.2.0_amd64.deb' }],
     })
     const actions = lastShownActions()
     actions.onDownload()
@@ -1128,7 +1128,7 @@ describe('linux deb self-update (genoffice#2325)', () => {
   it('still offers the AppImage to an AppImage run that fails twice', async () => {
     platformSpy?.restore()
     setPlatform('linux')
-    process.env.APPIMAGE = '/opt/GenOffice.AppImage'
+    process.env.APPIMAGE = '/opt/UToOffice.AppImage'
     Object.defineProperty(process, 'resourcesPath', { value: '/res', configurable: true })
     mockLinuxFiles('deb', 'url: https://cdn.example.com/linux\n')
     downloadUpdate.mockImplementation(() => Promise.reject(new Error('offline')))
@@ -1137,7 +1137,7 @@ describe('linux deb self-update (genoffice#2325)', () => {
 
     updaterState.listeners.get('update-available')!({
       version: '0.2.0',
-      files: [{ url: 'genoffice_0.2.0_amd64.deb' }, { url: 'GenOffice-0.2.0.AppImage' }],
+      files: [{ url: 'genoffice_0.2.0_amd64.deb' }, { url: 'UToOffice-0.2.0.AppImage' }],
     })
     const actions = lastShownActions()
     actions.onDownload()
@@ -1148,7 +1148,7 @@ describe('linux deb self-update (genoffice#2325)', () => {
 
     actions.onOpenDownload()
     expect(openExternal).toHaveBeenCalledWith(
-      'https://cdn.example.com/linux/GenOffice-0.2.0.AppImage',
+      'https://cdn.example.com/linux/UToOffice-0.2.0.AppImage',
     )
   })
 })

@@ -27,7 +27,7 @@ describe('the one table of openable extensions', () => {
       const path = `/x/file.${ext}`
       expect(appForPath(path), ext).toBeDefined()
       expect(
-        collectLaunchPaths(['GenOffice', path], undefined, () => true),
+        collectLaunchPaths(['UToOffice', path], undefined, () => true),
         ext,
       ).toEqual([path])
       expect(TREE_FILE_EXTENSIONS.has(ext), ext).toBe(true)

@@ -3638,7 +3638,7 @@ function Ribbon({
     : [...fontSizes, echoSize].sort((a, b) => a - b)
   return (
     <div className="ribbon" data-ribbon-body={activeTab}>
-      {/* GenOffice's AI leads the Home band as its signature feature; Check
+      {/* UToOffice's AI leads the Home band as its signature feature; Check
           and Analyze sit as two slim rows beside the entry. */}
       <RibbonGroup id="appGroupAiAssistant" label={t('appGroupAiAssistant')} icon="✦">
         <button

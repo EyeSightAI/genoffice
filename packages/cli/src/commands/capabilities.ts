@@ -12,7 +12,7 @@ import type { CommandDef } from '../registry'
 import { appLaunch } from '../resources'
 
 /**
- * What the cloud commands can do on this machine, decided from GenOffice's
+ * What the cloud commands can do on this machine, decided from UToOffice's
  * own settings without a network call: a Genspark login with cloud tools on,
  * a BYOK key, or explicitly selected free Parallel search. Unkeyed fallbacks in the
  * default chain (free Parallel MCP, DuckDuckGo) do not count as configured. Agents
@@ -21,7 +21,7 @@ import { appLaunch } from '../resources'
 export const capabilitiesCommand: CommandDef = {
   name: 'capabilities',
   summary:
-    'Report which cloud features (search, image search, image generation, media analysis) are configured in GenOffice, whether the app is installed, and the font families a deck style can name.',
+    'Report which cloud features (search, image search, image generation, media analysis) are configured in UToOffice, whether the app is installed, and the font families a deck style can name.',
   usage: 'capabilities',
   async run(_args, ctx) {
     await prepareCloud(ctx.env)

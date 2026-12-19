@@ -68,11 +68,11 @@ vi.mock('../src/formats/image-source', () => ({
     return { bytes: new Uint8Array(PNG.sync.write(png)), ext: 'png' }
   },
 }))
-// no GenOffice app under test: the sheets are the part that needs it
+// no UToOffice app under test: the sheets are the part that needs it
 vi.mock('../src/formats/render', async (original) => ({
   ...(await original<typeof import('../src/formats/render')>()),
   renderToPngs: async () => {
-    throw new Error('GenOffice is not installed')
+    throw new Error('UToOffice is not installed')
   },
 }))
 

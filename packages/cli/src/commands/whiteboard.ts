@@ -41,7 +41,7 @@ export const whiteboardCommand: CommandDef = {
     {
       name: 'force',
       description:
-        'apply: overwrite an existing --out file, or write while GenOffice has the file open',
+        'apply: overwrite an existing --out file, or write while UToOffice has the file open',
     },
   ],
   async run(args, ctx) {

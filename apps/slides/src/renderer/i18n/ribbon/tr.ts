@@ -1440,7 +1440,7 @@ export const tr = {
   ribbonPasteFormatHtml: 'HTML Biçimi',
   ribbonPasteFormatText: 'Biçimlendirilmemiş Unicode Metin',
   ribbonPasteFormatPicture: 'Resim (PNG)',
-  ribbonPasteFormatObject: 'GenOffice Slides Nesnesi',
+  ribbonPasteFormatObject: 'UToOffice Slides Nesnesi',
   ribbonAnimPainter: 'Animasyon Boyacısı',
   ribbonAnimTrigger: 'Tetikleyici',
   ribbonAnimTriggerOnClickOf: 'Tıklandığında',

@@ -53,7 +53,7 @@ describe('resolveDefaultSaveDir', () => {
   })
 
   it('creates and returns the fallback when nothing is configured', () => {
-    const fallback = join(root, 'Documents', 'GenOffice')
+    const fallback = join(root, 'Documents', 'UToOffice')
     expect(resolveDefaultSaveDir(null, fallback)).toBe(fallback)
     expect(existsSync(fallback)).toBe(true)
   })
@@ -105,7 +105,7 @@ describe('configuredDefaultSaveDir', () => {
     expect(existsSync(custom)).toBe(true)
   })
 
-  it('uses <home>/GenOffice when Electron cannot resolve Documents', () => {
+  it('uses <home>/UToOffice when Electron cannot resolve Documents', () => {
     const home = join(root, 'home')
     const app = {
       getPath(name: string) {
@@ -114,12 +114,12 @@ describe('configuredDefaultSaveDir', () => {
       },
     }
 
-    const fallback = join(home, 'GenOffice')
+    const fallback = join(home, 'UToOffice')
     expect(configuredDefaultSaveDir(app)).toBe(fallback)
     expect(existsSync(fallback)).toBe(true)
   })
 
-  it('falls back to <Documents>/GenOffice without a setting', () => {
+  it('falls back to <Documents>/UToOffice without a setting', () => {
     const userData = join(root, 'userData')
     const documents = join(root, 'Documents')
     mkdirSync(userData, { recursive: true })
@@ -127,7 +127,7 @@ describe('configuredDefaultSaveDir', () => {
       getPath: (name: 'userData' | 'documents' | 'home') =>
         name === 'userData' ? userData : documents,
     }
-    expect(configuredDefaultSaveDir(app)).toBe(join(documents, 'GenOffice'))
-    expect(existsSync(join(documents, 'GenOffice'))).toBe(true)
+    expect(configuredDefaultSaveDir(app)).toBe(join(documents, 'UToOffice'))
+    expect(existsSync(join(documents, 'UToOffice'))).toBe(true)
   })
 })

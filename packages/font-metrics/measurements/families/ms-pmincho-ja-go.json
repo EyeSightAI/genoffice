@@ -3,7 +3,7 @@
   "source": {
     "kind": "probe",
     "date": "2026-11-20",
-    "probe": "advances from Word msmincho.ttc (MS PMincho hmtx) confirmed by a Word PDF: kana proportional glyph by glyph (0.50-0.98em), 0.664em ideographic space/comma/period, half-width brackets; carried by the bundled GenOffice PMincho Kana JP face"
+    "probe": "advances from Word msmincho.ttc (MS PMincho hmtx) confirmed by a Word PDF: kana proportional glyph by glyph (0.50-0.98em), 0.664em ideographic space/comma/period, half-width brackets; carried by the bundled UToOffice PMincho Kana JP face"
   },
   "faces": [
     {
