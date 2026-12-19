@@ -452,7 +452,7 @@ export const hu = {
   appStatusRecordFailed: 'A felvételt nem sikerült menteni',
   appStatusNarrationCleared: 'A narráció törölve',
   appSettingsTitle: 'AI-beállítások',
-  appSettingsAccount: '-fiók',
+  appSettingsAccount: 'fiók',
   appSettingsChecking: 'Ellenőrzés…',
   appSettingsLoggedIn: 'Bejelentkezve',
   appSettingsLoggedInEmail: 'Bejelentkezve: {email}',

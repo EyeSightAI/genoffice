@@ -16,7 +16,7 @@ export const th = {
   aiQcPageFailed: 'หน้า {n}: ตรวจสอบไม่สำเร็จ ({error})',
   aiQcPageSkipped: 'หน้า {n}: ข้ามการตรวจสอบเลย์เอาต์อัตโนมัติ',
   aiQcStopped: 'หยุดการตรวจสอบเลย์เอาต์แล้ว',
-  aiGskLoginBtn: 'ลงชื่อเข้าใช้ ',
+  aiGskLoginBtn: 'ลงชื่อเข้าใช้',
   aiGskLoginOk: 'ลงชื่อเข้าใช้แล้ว',
   aiPanelTitle: 'AI 助手',
   aiOpenAssistant: 'เปิดผู้ช่วย AI',
@@ -115,7 +115,7 @@ export const th = {
   aiErrOverloaded: 'บริการ AI มีผู้ใช้งานจำนวนมากในขณะนี้ โปรดลองอีกครั้งในอีกสักครู่',
   aiErrNetwork:
     'เครือข่ายมีปัญหา ไม่สามารถเชื่อมต่อบริการ AI ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองใหม่',
-  aiCreditsExhausted: 'เครดิต  ของคุณหมดแล้ว โปรดเติมเครดิตที่ genspark.ai/pricing แล้วลองใหม่',
+  aiCreditsExhausted: 'เครดิต ของคุณหมดแล้ว โปรดเติมเครดิตที่ genspark.ai/pricing แล้วลองใหม่',
   aiErrRequestFailed: 'ส่งคำขอไม่สำเร็จ: {msg}',
   aiErrGenerateFailed: 'สร้างไม่สำเร็จ',
   aiErrRegenFailed: 'ทำหน้าใหม่ไม่สำเร็จ',

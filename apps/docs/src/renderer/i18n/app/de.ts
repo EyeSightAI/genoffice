@@ -528,7 +528,7 @@ export const de = {
   appTabBar: 'Vertikale Linie',
   appTabClear: 'Löschen',
   appAiSettings: 'KI-Einstellungen',
-  appGensparkAccount: '-Konto',
+  appGensparkAccount: 'Konto',
   appChecking: 'Wird überprüft…',
   appLoggedIn: 'Angemeldet',
   appLoggedInEmail: 'Angemeldet: {email}',

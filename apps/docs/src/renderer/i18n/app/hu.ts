@@ -520,7 +520,7 @@ export const hu = {
   appTabBar: 'Sáv',
   appTabClear: 'Törlés',
   appAiSettings: 'AI-beállítások',
-  appGensparkAccount: '-fiók',
+  appGensparkAccount: 'fiók',
   appChecking: 'Ellenőrzés…',
   appLoggedIn: 'Bejelentkezve',
   appLoggedInEmail: 'Bejelentkezve: {email}',

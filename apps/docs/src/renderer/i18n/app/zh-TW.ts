@@ -502,7 +502,7 @@ export const zhTW = {
   appLoggedInEmail: '已登入：{email}',
   appNotLoggedIn: '未登入（AI 功能需要登入帳號）',
   appWaitingBrowserLogin: '等待瀏覽器登入…',
-  appLoginGenspark: '登入 ',
+  appLoginGenspark: '登入',
   appModel: '模型',
   appCut: '剪下',
   appCopy: '複製',

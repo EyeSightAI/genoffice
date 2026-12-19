@@ -51,7 +51,7 @@ export const hu = {
   aiFileTooltip:
     'SHA-256: {sha}\nMentéskor csak a szerkesztett bejegyzések íródnak felül; minden más megmarad.',
   aiFileMeta: '{sheets} munkalap · {entries} bejegyzés',
-  aiGensparkAccount: '-fiók',
+  aiGensparkAccount: 'fiók',
   aiAccountChecking: 'Ellenőrzés…',
   aiLoggedIn: 'Bejelentkezve',
   aiLoggedInAs: 'Bejelentkezve: {email}',

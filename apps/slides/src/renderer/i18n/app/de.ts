@@ -463,7 +463,7 @@ export const de = {
   appStatusRecordFailed: 'Die Aufnahme konnte nicht gespeichert werden',
   appStatusNarrationCleared: 'Kommentar gelöscht',
   appSettingsTitle: 'KI-Einstellungen',
-  appSettingsAccount: '-Konto',
+  appSettingsAccount: 'Konto',
   appSettingsChecking: 'Wird überprüft…',
   appSettingsLoggedIn: 'Angemeldet',
   appSettingsLoggedInEmail: 'Angemeldet: {email}',
